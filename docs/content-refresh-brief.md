@@ -43,7 +43,7 @@ Update the site's content (and only the small code changes that content needs) s
      - Work tabs use real `tablist`/`tab`/`tabpanel` roles with `aria-selected` and arrow-key support. Unselected tabs get a `#6B7280` border, which passes 3:1.
      - **Section sub-descriptions (Kevin, 2026-12-13):** every h2 section gets a one-line sub-description in the same style (17px, `#ADB7BE`). Keep them roughly the same length, one line on desktop. About and FAQ put it directly under the heading. Work puts it **below the tab buttons**: the buttons sit right under the heading and never move, and only the line beneath them changes with the selected tab. There are no other intro or credit lines inside the tabs.
        - About: "How I work, and the certifications that back it up."
-       - Work · Writing: "Articles on real-time data and AI."
+       - Work · Writing: "Articles on real-time data and AI for technology leaders."
        - Work · Events: "Public, customer-facing interactions with C-level executives."
        - Work · Projects: "Hands-on builds ranging from data pipelines to computer vision."
        - FAQ: "Quick answers about my background, focus and contact."
@@ -55,6 +55,12 @@ Update the site's content (and only the small code changes that content needs) s
        - Project titles: "MySQL RDS data integration"; "Kafka ingest into real-time database pipelines."
        - Allowed exceptions: real article titles, link URLs, and JSON-LD `worksFor` (machine-readable, which helps AEO).
        - Where the Draft copy section below conflicts with these rules, the rules win.
+     - **Fixed Work height (Kevin, 2026-12-13):** switching tabs or pages must never change the height of the Work section.
+       - Render all three tab panels, and all three subheaders, in one CSS grid cell (`display:grid` on the wrapper, `grid-area:1/1` on each child). Hide the inactive ones with `visibility:hidden` and `aria-hidden="true"`; this also takes them out of the tab order. The area is then always as tall as the tallest panel.
+       - Inactive panels hold their first page (up to 6 cards), so they reserve the same space.
+       - The pager row is always in the layout. It is hidden with `visibility:hidden` on tabs with 6 items or fewer, never removed.
+       - Each panel's grid uses `grid-auto-rows:1fr` so cards in a row share one height.
+       - This also keeps every card in the server HTML, which is the AEO requirement below.
      - **Pagination (Kevin, 2026-12-13):** each Work tab shows at most 6 cards, newest first, so all three tabs stay the same height.
        - Below the grid: a "Showing 1–6 of 13" count (`aria-live="polite"`, tabular-nums), then Previous / "Page 1 of 3" / Next buttons. At either end the button that can't move gets `aria-disabled` and a dimmed style.
        - Hide the controls when a tab has 6 items or fewer; today only Writing (13) needs them.
