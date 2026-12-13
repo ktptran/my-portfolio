@@ -14,15 +14,17 @@ Update the site's content (and only the small code changes that content needs) s
 
 ## Who Kevin is now (source of truth)
 
-**Current title: Head of Solutions Engineering, SingleStore.** Kevin confirmed this on 2026-12-13. It's newer than his LinkedIn, which still says Senior Solutions Engineer. Use "Head of Solutions Engineering" everywhere on the site.
+**Current role:** Kevin confirmed this on 2026-12-13. It's newer than his LinkedIn, which still says Senior Solutions Engineer.
+- **Formal title:** Manager, Solutions Engineering, Americas New Business, at SingleStore. Use this exact wording in the career/experience list.
+- **What the role is:** he heads solutions engineering for the Americas New Business segment. In the hero and bio, describe it this way, for example "leads Solutions Engineering for Americas New Business at SingleStore". Don't write "Head of Solutions Engineering, SingleStore" without the segment, because that would read as company-wide.
 
-**Positioning, in one line:** He leads solutions engineering at SingleStore and helps enterprise teams turn real-time data and AI into revenue, from executive discovery through to production adoption.
+**Positioning, in one line:** He leads SingleStore's Americas New Business solutions engineering team and helps enterprise teams turn real-time data and AI into revenue, from executive discovery through to production adoption.
 
 ### Career
 
 | When | Role | Org | Highlights |
 |---|---|---|---|
-| **confirm** start date, to now | Head of Solutions Engineering | SingleStore | No public detail yet. Kevin supplies the highlights, or leave the title on its own. |
+| **confirm** start date, to now | Manager, Solutions Engineering, Americas New Business | SingleStore | Leads the SE team for Americas New Business. No public detail yet, so Kevin supplies the highlights (team size and so on), or the title stands on its own. |
 | Apr 2026 to **confirm** | Senior Solutions Engineer, GTM Tech & EdTech Lead | SingleStore | Leads the modernization of SingleStore Spaces into a product-led-growth, self-guided enablement platform. Influenced $3M+ in revenue across strategic and enterprise accounts. Onboarded 4 SEs and built a certification program for future SE/FDE hires. |
 | Jun 2024 to Apr 2026 | Strategic Solutions Engineer | SingleStore | Influenced $10M+ ARR through 25+ engagements and POCs. Launched a GTM Tech pod (AdTech, SalesTech, MarTech). Field events reached 52% attendee-to-first-meeting and 63% meeting-to-opportunity conversion. President's Club H1 FY26, with $2M+ ACV closed. |
 | Jul 2020 to Jun 2024 | Solutions Architect (independent) | ktptran LLC | Built AWS architectures for 5 startup clients (100% client satisfaction) and onboarded 25 early-stage teams to AWS. |
@@ -45,7 +47,15 @@ Education: B.S. Computational & Applied Mathematics, University of Washington (2
 
 Author page: https://www.singlestore.com/blog/author/kevin-tran/
 
-The articles fall into clear series. Show them grouped this way, newest first. For each card's one-line summary, fetch the article and use its own meta description. Don't write your own.
+**This list is complete.** On 2026-12-13 every page of singlestore.com/blog was scanned: 40 index pages, 794 posts. Exactly 13 credit Kevin, the same 13 as his author page, and each one's `article:author` tag confirms it. If you add articles later, re-check the author page first.
+
+**Use the data file. Don't re-scrape.** [docs/content/singlestore-articles.json](content/singlestore-articles.json) holds, for each article: title, URL, publish date, read time, series, summary (the article's own meta description, to use word for word as the card text), card image, in-article figures, and the sources the article cites.
+
+**Assets already in the repo:** each article's card image (the 1200×630 share image, with SingleStore branding and the title) is at `frontend/public/images/writing/<slug>.webp`. Use these as the Writing card thumbnails, and link each card to the SingleStore article. The in-article diagrams are listed in the JSON under `figures` with their source URLs. They aren't downloaded, and they don't go on the site unless Kevin asks.
+
+Suggested build: add an `articlesData` export to `data.tsx` from the JSON. Render a Writing section grouped by `series` (`adtech`, `edtech`, `salestech-revops`, `hands-on`), newest first, each card showing the image, title, date, read time and summary. Open the links in a new tab, the same way the project cards do.
+
+The articles fall into these series:
 
 **AdTech architecture series (Jul to Aug 2026)**
 - Feeding fresh context to the models that spend the money (Aug 17, 2026): https://www.singlestore.com/blog/fresh-context-ad-models/
@@ -80,7 +90,7 @@ Not Kevin's: "Build and Deploy an App Prototype with an AI Agent using MCP" is b
 
 All site content lives in `frontend/src/app/data/data.tsx`, with copy hard-coded in the components.
 
-1. **Hero** (`HeroSection.tsx`). The typing animation says "A Solutions Architect. / A Full-Stack Engineer." The tagline says "Applying the latest AI/ML & cloud technology…". Rewrite both around the real-time AI and analytics positioning. Lead with "Head of Solutions Engineering at SingleStore".
+1. **Hero** (`HeroSection.tsx`). The typing animation says "A Solutions Architect. / A Full-Stack Engineer." The tagline says "Applying the latest AI/ML & cloud technology…". Rewrite both around the real-time AI and analytics positioning. Lead with his current role, as set out under "Current role" above.
 2. **Metrics strip** (`achievementData`). It shows `20+ Projects / $4.1M+ ARR / 100% CSAT`, which is out of date.
    - Bug: `parseInt("4.1")` renders **4**, not 4.1 (`AchievementsSection.tsx`). Use `parseFloat`, or keep to whole numbers.
    - Suggested replacements: `$10M+ ARR influenced`, `228% ACV attainment` (or `President's Club`), `25+ enterprise engagements`, `13 published articles`. Pick 3 or 4.
@@ -99,9 +109,10 @@ Out of scope unless Kevin asks: dependency upgrades (Next 14.1), CDK/infra chang
 
 ## Needs Kevin (put this checklist in the PR)
 
-Already decided (2026-12-13): the title is *Head of Solutions Engineering*, no customers are named, the acquisition is described as "helped a company get acquired", and all certifications stay. Don't ask about these again.
+Already decided (2026-12-13): the title is *Manager, Solutions Engineering, Americas New Business*, which is the head-of-SE role for that segment. No customers are named, the acquisition is described as "helped a company get acquired", and all certifications stay. Don't ask about these again.
 
-- [ ] **Head of SE start date**, and whether it gets its own highlights or a separate row from the Senior SE role.
+- [ ] **Start date as Manager, SE, Americas New Business**, and whether it gets its own highlights (team size, scope) or a separate row from the Senior SE role.
+- [ ] **Article card images**: they carry SingleStore branding and are hosted from this repo. Kevin confirms that's fine, or switches them to link to SingleStore's own copies.
 - [ ] **Vector Capital buyout line** ("helping support SingleStore's growth buyout by Vector Capital"): keep it off the site unless Kevin approves it.
 - [ ] **Metrics**: which 3 or 4 headline numbers to show.
 - [ ] **New resume PDF** link.
