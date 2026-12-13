@@ -119,15 +119,22 @@ Update the site's content (and only the small code changes that content needs) s
          - Each phrase is no-wrap (© 2026 Kevin Tran / Seattle, WA / Last updated…).
          - Links are quiet: `#ADB7BE`, 14px, a subtle underline, and a 24px-tall tap target.
        - Visible text uses curly apostrophes (’).
+       - Stats second lines (Kevin, 2026-12-13), each 13px `#C084FC` under its label:
+         - $14M+ "ARR influenced" / "AWS · SingleStore". Kevin added this, so it's an approved exception to the minimal-SingleStore rule.
+         - 228% "ACV attainment" / "President's Club H1 FY26".
+         - 25+ "Enterprise engagements & POCs" / "100% CSAT score". Kevin confirmed the CSAT belongs to these enterprise engagements.
+       - Contact stays email (mailto) for both nav Contact and "Get in touch" (Kevin, 2026-12-13).
        - Kevin's copy decisions after the re-review:
          - The leadership FAQ drops the start date: "Kevin Tran leads a team of 8 solutions engineers for Americas new business. Before that he launched…". The December 2026 date stays in the career table and the JSON-LD only.
-         - The "Teams that scale" card goes back to "Playbooks, onboarding and an SE certification program.", so "team of 8" appears only in the hero and the FAQ.
+         - The "Teams that scale" card reads "Playbooks, repeatable POC flywheels and an SE certification program." (Kevin's wording), so "team of 8" appears only in the hero and the FAQ.
          - The FAQ results answer adds the AdTech outcome: "…and he built the real-time attribution pipelines that helped an AdTech company get acquired." The company stays unnamed.
          - All five projects use the dark-gradient icon cards: MySQL is a database→database sync icon, and the appointment study is a bar chart with a trend line. Generate local equivalents under `public/images/projects/`.
-     - **Card layout (Kevin, 2026-12-13):** every card in every tab uses the same order below the image:
+     - **Card layout (Kevin, 2026-12-13, revised):** to cut dead space, every card below the image is:
        1. Title (16px/600, white).
-       2. Sub-description (14px, `#ADB7BE`). Writing: the date ("Aug 2026"). Events: the date ("Nov 2026"). Projects: the one-line description.
-       3. Tags (13px, `#C084FC`). Give the tag line `margin-top:auto` so it sits on the card's bottom edge and lines up across a row. Writing: series ("AdTech"). Events: host and city ("CxO Institute · Chicago"). Projects: stack ("AWS CDK · MySQL").
+       2. 10px gap.
+       3. One line of description (14px, `#ADB7BE`) with the tags inline in parentheses, in purple (`#C084FC`, `white-space:nowrap`).
+       - Writing: "Aug 2026 (AdTech)". Events: "Nov 2026 (CxO Institute · Chicago)". Projects: "CDK-deployed pipeline from Amazon RDS MySQL. (AWS CDK · MySQL)".
+       - There is no separate bottom tag line and no `margin-top:auto`.
      - **FAQ and inline links (Kevin, 2026-12-13):**
        - FAQ questions are 18px/600 and answers 17px, the same size as the subheaders.
        - Text links inside a sentence (for example "LinkedIn or email" in the FAQ) must look like links: `#C084FC`, 1px underline offset 3px, weight 500, turning white on hover. Plain-colored links read as body text.
