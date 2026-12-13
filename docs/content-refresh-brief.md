@@ -28,6 +28,30 @@ Update the site's content (and only the small code changes that content needs) s
    - Run Lighthouse for SEO and accessibility, and put the scores in the PR.
 4. **PR.** Open it from `content-refresh-2026` with the Needs Kevin checklist, screenshots and the verification results. Kevin merges, and merging is the deploy.
 
+## Agent tooling (proposed; install only after Kevin approves)
+
+Researched 2026-12-13 against GitHub (repo stats and READMEs). The aim is to verify more reliably while spending fewer tokens.
+
+| Pick | What it saves | Setup |
+|---|---|---|
+| **Playwright CLI + skill** (microsoft/playwright-cli) | Checks the page through its accessibility tree (`snapshot --depth=N`) instead of screenshots. It's a CLI, so no MCP tool schemas load into every session. | `npm i -g @playwright/cli@latest && playwright-cli install --skills` (project skill) |
+| **schema-dts** (google/schema-dts) | Types the JSON-LD, so mistakes show up as short `next build` errors with no validator round trip. | `npm i -D schema-dts` in `frontend/` |
+| **Lighthouse CI** (`@lhci/cli`) | One command checks SEO and accessibility, and reports pass or fail per check. | `npm i -D @lhci/cli` plus a `lighthouserc` checking only the SEO and accessibility categories |
+| **Context7** (upstash/context7) | Fetches the Next 14 docs for `metadata`, `robots.ts` and `sitemap.ts`, so nobody pastes docs in. | `npx ctx7 setup --claude`, CLI + skill mode (user-scoped) |
+| **typescript-lsp** and **frontend-design** plugins (anthropics/claude-plugins-official) | Navigates by symbol instead of reading whole files, and guides porting the mock into components. | `/plugin marketplace add anthropics/claude-plugins-official`, then install both |
+
+Don't use these:
+- **next-devtools-mcp:** needs Next 16+.
+- **Serena, Repomix, ast-grep:** too much for a site this size, and Repomix *adds* tokens.
+- **Stale structured-data validators.**
+- **Playwright MCP and Chrome DevTools MCP together:** they double the tool-schema cost.
+
+**Token discipline:**
+- Read only the summary lines of build and Lighthouse output.
+- Use accessibility snapshots for checks, and take screenshots only for the final side-by-side with the preview.
+- Grep instead of opening whole files.
+- Before the PR, grep for `CONFIRM`, `[YOUR`, `TODO` and `NEEDS REVIEW`, so no placeholder ships.
+
 ## Who Kevin is now (source of truth)
 
 **Current role:** Kevin confirmed this on 2026-12-13. It's newer than his LinkedIn, which still says Senior Solutions Engineer.
