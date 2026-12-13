@@ -41,12 +41,12 @@ Update the site's content (and only the small code changes that content needs) s
      - Fluid type: h1 `clamp(2.5rem,1.6rem+3.6vw,3.75rem)`; h2 `clamp(1.75rem,1.4rem+1.2vw,2.25rem)`; body 17px/1.65 with paragraphs capped at 65ch.
      - Stats in `tabular-nums` at 40px/700.
      - Work tabs use real `tablist`/`tab`/`tabpanel` roles with `aria-selected` and arrow-key support. Unselected tabs get a `#6B7280` border, which passes 3:1.
-     - **Section sub-descriptions (Kevin, 2026-12-13):** every h2 section (About, Work, FAQ) gets a one-line sub-description directly under its heading, all in the same style (17px, `#ADB7BE`). Work has one sub-description slot that changes with the selected tab; there are no other intro or credit lines inside the tabs.
-       - About: "How I work, and the credentials behind it."
-       - Work · Writing: "Articles on real-time data and AI across AdTech, EdTech and SalesTech. Images © SingleStore."
-       - Work · Events: "Executive roundtables and dinners I've hosted. Advisory Faculty, CxO Institute."
+     - **Section sub-descriptions (Kevin, 2026-12-13):** every h2 section gets a one-line sub-description in the same style (17px, `#ADB7BE`). Keep them all about the same length (about 50–57 characters, one line on desktop). About and FAQ put it directly under the heading. Work puts it **below the tab buttons**: the buttons sit right under the heading and never move, and only the line beneath them changes with the selected tab. There are no other intro or credit lines inside the tabs.
+       - About: "How I work, and the certifications that back it up."
+       - Work · Writing: "Articles on real-time data and AI. Images © SingleStore."
+       - Work · Events: "Executive roundtables I've hosted. CxO Institute faculty."
        - Work · Projects: "Hands-on builds, from data pipelines to computer vision."
-       - FAQ: "Quick answers about my background and focus."
+       - FAQ: "Quick answers about my background, focus and contact."
      - **Keep SingleStore mentions minimal (Kevin, 2026-12-13):** in visible copy, name SingleStore only in the hero headline ("Manager, Solutions Engineering · SingleStore").
        - Stat label: "ARR impacted"
        - About: "I lead solutions engineering for new business, helping…"
