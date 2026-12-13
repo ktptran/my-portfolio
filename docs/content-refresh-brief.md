@@ -126,9 +126,10 @@ Update the site's content (and only the small code changes that content needs) s
        - Contact stays email (mailto) for both nav Contact and "Get in touch" (Kevin, 2026-12-13).
        - FAQ fine-tuning (Kevin, 2026-12-13):
          - "GTMTech" is one word everywhere.
-         - Leader answer: "Kevin Tran leads a team of 8 solutions engineers for SingleStore’s Americas new business. Before that he launched a GTMTech pod…". Naming SingleStore here is Kevin's choice.
-         - "What does Kevin Tran speak about?": "Kevin Tran speaks about real-time data architecture for AI across tech verticals, at executive boardrooms and dinners, and in published articles." Use no vertical list and no cities.
+         - Leader answer: "Kevin Tran leads a team of 8 solutions engineers for SingleStore’s Americas new business. Before that he led a GTMTech pod…". Naming SingleStore here is Kevin's choice.
+         - "What does Kevin Tran speak about?": "Kevin Tran speaks about real-time data infrastructure for AI across different tech verticals. He’s spoken at executive boardrooms and dinners, and written the published articles listed above." Use no vertical list and no cities.
          - Results answer, framed as a technical advisor on the product without naming SingleStore: "As a technical advisor on real-time data platforms, Kevin Tran has influenced $14M+ in ARR and reached 228% ACV attainment, earning President’s Club in H1 FY26. He guided a product analytics platform’s migration off Postgres that cuts its costs by $2M+ a year, helped a SalesTech platform ship features faster and lift its users’ revenue by about 15%, and architected the real-time attribution pipelines that helped an AdTech company get acquired."
+       - Who-is answer ends "…who helps enterprises adopt real-time solutions for analytics and AI." The results answer is two paragraphs: the first ends at "…President’s Club in H1 FY26.", and the second starts "He guided…" (12px gap). Mirror both paragraphs as one text in FAQPage JSON-LD.
        - Section spacing: 80px between sections on desktop (was 96) and 56px on mobile (was 64). The CTA margin matches.
        - Kevin's copy decisions after the re-review:
          - The leadership FAQ drops the start date: "Kevin Tran leads a team of 8 solutions engineers for Americas new business. Before that he launched…". The December 2026 date stays in the career table and the JSON-LD only.
