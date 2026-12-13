@@ -41,6 +41,19 @@ Update the site's content (and only the small code changes that content needs) s
      - Fluid type: h1 `clamp(2.5rem,1.6rem+3.6vw,3.75rem)`; h2 `clamp(1.75rem,1.4rem+1.2vw,2.25rem)`; body 17px/1.65 with paragraphs capped at 65ch.
      - Stats in `tabular-nums` at 40px/700.
      - Work tabs use real `tablist`/`tab`/`tabpanel` roles with `aria-selected` and arrow-key support. Unselected tabs get a `#6B7280` border, which passes 3:1.
+     - **Section sub-descriptions (Kevin, 2026-12-13):** every h2 section (About, Work, FAQ) gets a one-line sub-description directly under its heading, all in the same style (17px, `#ADB7BE`). Work has one sub-description slot that changes with the selected tab; there are no other intro or credit lines inside the tabs.
+       - About: "How I work, and the credentials behind it."
+       - Work · Writing: "Articles on real-time data and AI across AdTech, EdTech and SalesTech. Images © SingleStore."
+       - Work · Events: "Executive roundtables and dinners I've hosted. Advisory Faculty, CxO Institute."
+       - Work · Projects: "Hands-on builds, from data pipelines to computer vision."
+       - FAQ: "Quick answers about my background and focus."
+     - **Keep SingleStore mentions minimal (Kevin, 2026-12-13):** in visible copy, name SingleStore only in the hero headline ("Manager, Solutions Engineering · SingleStore").
+       - Stat label: "ARR impacted"
+       - About: "I lead solutions engineering for new business, helping…"
+       - FAQ: "A solutions engineering leader and former AWS Solutions Architect…" and "in published articles and at executive roundtables…"
+       - Project titles: "MySQL RDS data integration"; "Kafka ingest into real-time database pipelines."
+       - Allowed exceptions: real article titles, link URLs, the required "Images © SingleStore" credit, and JSON-LD `worksFor` (machine-readable, which helps AEO).
+       - Where the Draft copy section below conflicts with these rules, the rules win.
      - **Pagination (Kevin, 2026-12-13):** each Work tab shows at most 6 cards, newest first, so all three tabs stay the same height.
        - Below the grid: a "Showing 1–6 of 13" count (`aria-live="polite"`, tabular-nums), then Previous / "Page 1 of 3" / Next buttons. At either end the button that can't move gets `aria-disabled` and a dimmed style.
        - Hide the controls when a tab has 6 items or fewer; today only Writing (13) needs them.
