@@ -95,6 +95,10 @@ Update the site's content (and only the small code changes that content needs) s
        - FAQ "Who is…" says "Seattle-based". FAQ "built as a leader" opens "Since December 2026, Kevin Tran has led a team of 8 solutions engineers for Americas new business."
        - Footer: "© 2026 Kevin Tran · Seattle, WA · Last updated December 2026".
        - JSON-LD Person: add `homeLocation` (Place, "Seattle, WA", US). Add `jobTitle` "Manager, Solutions Engineering, Americas New Business".
+     - **Text fills the layout width (Kevin, 2026-12-13).** Text that stopped short of the full-width cards beside it looked unfinished.
+       - About paragraph: full width, as a lead at `clamp(1.0625rem, 0.95rem + 0.5vw, 1.25rem)` / 1.6. It is short, so the long line is fine.
+       - FAQ: the section spans the full width. The Q&As sit in a 2-column grid (`repeat(auto-fit,minmax(min(420px,100%),1fr))`, gap 28px 48px). Each answer keeps a readable line length, and it drops to one column on phones.
+       - The hero tagline keeps its 520px limit, because it sits beside the headshot.
      - **Card layout (Kevin, 2026-12-13):** every card in every tab uses the same order below the image:
        1. Title (16px/600, white).
        2. Sub-description (14px, `#ADB7BE`). Writing: the date ("Aug 2026"). Events: the date ("Nov 2026"). Projects: the one-line description.
