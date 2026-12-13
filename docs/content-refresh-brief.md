@@ -12,6 +12,22 @@ Update the site's content (and only the small code changes that content needs) s
 - Finish by pushing the branch and opening a PR (or leaving the branch for Kevin if he says not to push). The PR body must hold the **Needs Kevin** checklist below, with each item ticked or still open. Kevin approves and merges. Merging is the deploy.
 - Every claim on the site must trace to a source in this brief. Don't invent metrics, customers or titles. If something here is marked **confirm**, put a placeholder or leave the current text, and list the item in the PR.
 
+## Workflow: preview first, then the real site
+
+1. **Preview (done, under refinement).** The rough draft lives on Claude pages: https://claude.ai/artifact/HRmBkfKDFrr3iN76n3y7Fc. Kevin reviews it and leaves comments there, and the draft is revised until he approves it. **Don't change the site code until he does.**
+2. **Port the approved preview to the real site.** Work on the branch `content-refresh-2026`. The approved preview is the spec for layout, copy and order. This brief is the spec for facts, the decisions Kevin has made, and the AEO requirements. If the preview and the brief disagree on a fact, the brief wins, and the PR says so.
+   - Keep the existing stack: Next.js app router, Tailwind, and the current palette (`primary` = purple, `secondary` = pink, `#121212` background, `#ADB7BE` body text).
+   - Move all content into `data/data.tsx`, so that later content updates are data-only edits.
+   - Prefer Server Components. Keep `"use client"` only for the parts that are truly interactive, such as the navbar's mobile menu. That keeps all the text in the server-rendered HTML (AEO technical requirement 1).
+   - Remove dependencies that nothing uses any more (for example `react-animated-numbers` or `react-type-animation`, if they're dropped). Don't upgrade Next or any other dependency without Kevin's say-so.
+3. **Verify before the PR.**
+   - `npm run build` and `npm run lint` both pass cleanly.
+   - Check the page at 1280px and 390px wide against the preview.
+   - Fetch the built page's raw HTML (for example with `curl` against `next start`) and confirm the name, the role, the metrics and the article titles all appear in it.
+   - Validate the JSON-LD.
+   - Run Lighthouse for SEO and accessibility, and put the scores in the PR.
+4. **PR.** Open it from `content-refresh-2026` with the Needs Kevin checklist, screenshots and the verification results. Kevin merges, and merging is the deploy.
+
 ## Who Kevin is now (source of truth)
 
 **Current role:** Kevin confirmed this on 2026-12-13. It's newer than his LinkedIn, which still says Senior Solutions Engineer.
