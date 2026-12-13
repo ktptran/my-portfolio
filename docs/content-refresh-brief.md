@@ -89,7 +89,12 @@ Update the site's content (and only the small code changes that content needs) s
      - **Kept as is (Kevin, 2026-12-13):**
        - The closing CTA copy stays.
        - Contact stays mailto-only. Don't show the email as plain text, to avoid scraping.
-     - **Pending from Kevin:** team size, start date as manager, and location. Once he sends them they go in the hero tagline or the "Teams that scale" card, the "built as a leader" FAQ answer, and JSON-LD `address`.
+     - **Leadership facts (Kevin, 2026-12-13):** he leads a team of 8 solutions engineers for Americas New Business, starting December 2026, and is based in Seattle, WA.
+       - Hero tagline: "I lead a team of 8 solutions engineers for Americas new business, turning real-time data and AI into revenue. Previously a Solutions Architect at AWS."
+       - "Teams that scale" card: "A team of 8 SEs, playbooks and a certification program."
+       - FAQ "Who is…" says "Seattle-based". FAQ "built as a leader" opens "Since December 2026, Kevin Tran has led a team of 8 solutions engineers for Americas new business."
+       - Footer: "© 2026 Kevin Tran · Seattle, WA · Last updated December 2026".
+       - JSON-LD Person: add `homeLocation` (Place, "Seattle, WA", US). Add `jobTitle` "Manager, Solutions Engineering, Americas New Business".
      - **Card layout (Kevin, 2026-12-13):** every card in every tab uses the same order below the image:
        1. Title (16px/600, white).
        2. Sub-description (14px, `#ADB7BE`). Writing: the date ("Aug 2026"). Events: the date ("Nov 2026"). Projects: the one-line description.
@@ -189,7 +194,7 @@ Don't use these:
 
 | When | Role | Org | Highlights |
 |---|---|---|---|
-| **confirm** start date, to now | Manager, Solutions Engineering, Americas New Business | SingleStore | Leads the SE team for Americas New Business. No public detail yet, so Kevin supplies the highlights (team size and so on), or the title stands on its own. |
+| Dec 2026 to now | Manager, Solutions Engineering, Americas New Business | SingleStore | Leads a team of 8 solutions engineers for Americas New Business (Kevin, 2026-12-13). |
 | Apr 2026 to **confirm** | Senior Solutions Engineer, GTM Tech & EdTech Lead | SingleStore | Leads the modernization of SingleStore Spaces into a product-led-growth, self-guided enablement platform. Influenced $3M+ in revenue across strategic and enterprise accounts. Onboarded 4 SEs and built a certification program for future SE/FDE hires. |
 | Jun 2024 to Apr 2026 | Strategic Solutions Engineer | SingleStore | Influenced $10M+ ARR through 25+ engagements and POCs. Launched a GTM Tech pod (AdTech, SalesTech, MarTech). Field events reached 52% attendee-to-first-meeting and 63% meeting-to-opportunity conversion. President's Club H1 FY26, with $2M+ ACV closed. |
 | Jul 2020 to Jun 2024 | Solutions Architect (independent) | ktptran LLC | Built AWS architectures for 5 startup clients (100% client satisfaction) and onboarded 25 early-stage teams to AWS. |
@@ -426,9 +431,9 @@ Already decided (2026-12-13): the title is *Manager, Solutions Engineering, Amer
 
 - [ ] **Approve the draft copy** (title, description, hero, About, section intros, FAQ), or edit it.
 - [ ] **AI training crawlers** (GPTBot, ClaudeBot, Google-Extended, CCBot): allowed by default. Keep them allowed, or block them? Answer-engine search crawlers stay allowed either way.
-- [ ] **Location** (city or region): optional, but it helps engines tell this Kevin Tran apart from others. If Kevin supplies one, add `homeLocation` to the JSON-LD and mention it in About.
+- [x] **Location:** Seattle, WA (Kevin, 2026-12-13). Added to the FAQ, the footer and JSON-LD `homeLocation`.
 
-- [ ] **Start date as Manager, SE, Americas New Business**, and whether it gets its own highlights (team size, scope) or a separate row from the Senior SE role.
+- [x] **Start date as Manager, SE, Americas New Business:** December 2026, team of 8 SEs (Kevin, 2026-12-13). It gets its own row.
 - [ ] **Vector Capital buyout line** ("helping support SingleStore's growth buyout by Vector Capital"): keep it off the site unless Kevin approves it.
 - [ ] **Metrics**: which 3 or 4 headline numbers to show.
 - [ ] **New resume PDF** link.
