@@ -91,21 +91,154 @@ Not Kevin's: "Build and Deploy an App Prototype with an AI Agent using MCP" is b
 - **CxO Institute West Coast**, 30 Sep 2026, Stanford Faculty Club, Palo Alto. Boardroom session "Real-Time Intelligence: Connecting Enterprise Data, Analytics and AI": https://www.linkedin.com/posts/cxoinstitute_cxoinstitute-paloalto-sanfrancisco-activity-7510431904249298944-1iOt
 - His LinkedIn also mentions customer webinars and CxO roundtables. No public links were found, so add them only if Kevin supplies them.
 
+## AEO: make the site easy for answer engines to cite
+
+**Goal.** When someone asks ChatGPT, Perplexity, Claude, Gemini or Google's AI Overviews "who is Kevin Tran at SingleStore?" or "who writes about real-time data for AdTech?", the answer should be correct, and should cite ktptran.xyz and his SingleStore articles. AEO is short for answer engine optimization. GEO (generative engine optimization) is a near-synonym.
+
+**Where this comes from.** 27 sources were read on 2026-12-13 (listed at the end of this brief). They fall into two groups:
+- *Primary sources:* Google's own guide to its AI features, Google's ProfilePage documentation, OpenAI's crawler documentation, the llms.txt proposal and the GEO research paper (Aggarwal et al.).
+- *Industry guides:* 22 articles by agencies and tool vendors.
+
+The vendors stress tactics such as FAQs, schema markup and llms.txt. Google's guide says the opposite: its AI features run on its normal search systems, special files and markup aren't needed, and original expert content and a sound technical setup matter most. Everything below either works under both views or is labelled as low-impact.
+
+### What a crawler sees today (checked on the live site, 2026-12-13)
+
+Most AI crawlers, such as OAI-SearchBot and PerplexityBot, read the raw HTML and don't run JavaScript. The live HTML gives them this:
+- **The `<h1>` reads "Hello, I'm" and nothing more.** Kevin's name is typed in by `TypeAnimation` after the page loads, so it never appears in the HTML. This is the single worst gap: the page never states whose page it is.
+- **The metrics strip reads "+ Projects $ M+ ARR Generated % Avg CSAT".** It has no numbers, because `AnimatedNumbers` is loaded with `ssr: false`.
+- **Search previews are switched off.** The robots meta tag is `index, nofollow, noarchive, nosnippet, noimageindex, nocache`. Google states that a page must be eligible to show a snippet before it can appear in AI Overviews or AI Mode, so `nosnippet` rules the site out entirely.
+- **`/robots.txt` and `/sitemap.xml` both return 404.**
+- **The headshot's alt text is "hero image"**, and the share image's alt text is "Opengraph Image".
+
+### Technical requirements (do all of these)
+
+1. **Make all the important text part of the server-rendered HTML.**
+   - The `<h1>` must be the plain text "Kevin Tran".
+   - The role line and tagline are plain text too.
+   - If the typing animation stays, it goes below the static text as decoration, marked `aria-hidden="true"`. The static text must still say everything on its own.
+   - The metrics show their final values in the HTML. The count-up animation can run on top of that, but must not replace it. This also removes the `parseInt("4.1")` bug.
+2. **Robots meta** (`layout.tsx`): set `index: true, follow: true`, with `googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large' }`. Remove `nosnippet`, `noimageindex`, `noarchive`, `nocache` and `nofollow`. Kevin asked for an AEO-ready site on 2026-12-13, which makes this the right default, and he reviews it in the PR.
+3. **`robots.txt`.** Add `frontend/src/app/robots.ts`. It allows all crawlers and links to the sitemap. List these answer-engine crawlers explicitly as allowed:
+   - Googlebot and Bingbot
+   - OAI-SearchBot and ChatGPT-User
+   - PerplexityBot
+   - Claude-SearchBot and Claude-User
+
+   Model-training crawlers (GPTBot, ClaudeBot, Google-Extended, CCBot) are also allowed by default, so that models learn who Kevin is. That choice is on the Needs Kevin list.
+4. **Sitemap.** Add `frontend/src/app/sitemap.ts` covering the home page, with `lastModified` set to the build date.
+5. **A single host and canonical URL.** `meta.URL` is `https://ktptran.xyz`, but the site is served at `https://www.ktptran.xyz`. Check which host redirects to which, then set `metadataBase` and `alternates.canonical` to the host that actually serves the page.
+6. **Semantic structure.**
+   - Exactly one `<h1>`, plus an `<h2>` for each section: About, Writing, Speaking, Projects, FAQ.
+   - Use `<section id=…>` for sections, `<article>` for each card, and `<time dateTime=…>` for every date.
+   - Make the footer year dynamic (it is hard-coded as © 2024), and add a visible "Last updated: <Month YYYY>" line.
+7. **Alt text.**
+   - Headshot: "Kevin Tran, solutions engineering leader at SingleStore".
+   - Share image: describe what the image shows.
+   - Article thumbnails: the article title.
+8. **Structured data.** Add one JSON-LD `<script type="application/ld+json">` in `layout.tsx` (or `page.tsx`) holding a `ProfilePage` whose `mainEntity` is a `Person`. Google says this isn't required for AI features. It's still cheap, it's what the ProfilePage documentation describes, and it gives every engine one unambiguous statement of who this Kevin Tran is. That matters because search results return several different people called Kevin Tran. Start from this template, and fill it only with facts from this brief:
+
+```json
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "url": "https://www.ktptran.xyz/",
+  "dateModified": "<build date, ISO 8601>",
+  "mainEntity": {
+    "@type": "Person",
+    "@id": "https://www.ktptran.xyz/#kevin-tran",
+    "name": "Kevin Tran",
+    "alternateName": ["Kevin T. Tran", "ktptran"],
+    "jobTitle": "Manager, Solutions Engineering, Americas New Business",
+    "description": "Kevin Tran leads Solutions Engineering for Americas New Business at SingleStore, helping enterprises turn real-time data and AI into revenue.",
+    "url": "https://www.ktptran.xyz/",
+    "image": "https://www.ktptran.xyz/images/kevin-tran.jpeg",
+    "worksFor": { "@type": "Organization", "name": "SingleStore", "url": "https://www.singlestore.com" },
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "University of Washington" },
+    "knowsAbout": ["Real-time analytics", "Real-time AI", "Solutions engineering", "Data architecture", "SingleStore", "Apache Kafka", "Retrieval-augmented generation", "AWS", "Infrastructure as code", "AdTech data platforms", "EdTech data platforms", "SalesTech and RevOps analytics"],
+    "sameAs": [
+      "https://www.linkedin.com/in/ktptran/",
+      "https://github.com/ktptran",
+      "https://github.com/s2-ktran",
+      "https://www.singlestore.com/blog/author/kevin-tran/"
+    ]
+  }
+}
+```
+
+   Validate it with Google's Rich Results Test and the schema.org validator, and paste both results into the PR. Don't add `FAQPage` markup: Google shows FAQ rich results only for government and health sites, so the visible FAQ section does the work.
+9. **`llms.txt` (low impact, optional).** Google says it doesn't use this file. Some other AI agents might. If you add it, put a short Markdown fact sheet at `frontend/public/llms.txt`, following llmstxt.org: an H1 with the name, a one-line blockquote summary, and link lists for Writing, Speaking and Profiles. It must be built from the same facts as the page, so update both together.
+
+### Writing rules for every piece of copy
+
+These are what the sources agree on, Google included:
+- **Lead with the answer.** The first sentence of each section stands on its own as a fact someone could quote. It names Kevin Tran, says what he does, says where, and gives a number when one applies.
+- **Be specific and non-generic.** Use real numbers, real topics and real venues, all of them already sourced in this brief. Google singles out "non-commodity" first-hand expertise. His articles and talks are that evidence, so link them.
+- **Use one consistent set of facts.** Name, title, employer and positioning must read the same on the page, in the JSON-LD, the meta tags and llms.txt. Off the site, they should match LinkedIn and the SingleStore author page too (see Off-site actions).
+- **Question-style headings only in the FAQ.** Elsewhere, use plain section headings.
+- **Show dates and authorship.** Every article and talk shows its date, and the page shows when it was last updated.
+- **Don't do any of these.** Keyword stuffing. Extra pages written for search-query variations (Google treats that as scaled content abuse). Invented mentions. Any claim not sourced in this brief.
+
+### Draft copy (Kevin approves the wording in the PR)
+
+Use this wording. If something must change for the layout, keep the facts and the answer-first structure.
+
+**`<title>`:** Kevin Tran | Solutions Engineering Leader at SingleStore
+
+**Meta / OG description:** Kevin Tran leads Solutions Engineering for Americas New Business at SingleStore, helping enterprises turn real-time data and AI into revenue.
+
+**Hero**
+- H1: **Kevin Tran**
+- Role line: Manager, Solutions Engineering, Americas New Business · SingleStore
+- Tagline: I help enterprise teams turn real-time data and AI into measurable revenue, from the first executive conversation through production.
+- Buttons: Connect on LinkedIn · Resume. Keep the existing links until Kevin supplies a new resume.
+
+**Metrics strip** (final pick pending Kevin; these are the defaults): **$10M+** ARR impacted · **228%** ACV attainment, President's Club H1 FY26 · **25+** enterprise engagements · **13** published articles
+
+**About**
+> I'm Kevin Tran, Manager of Solutions Engineering for Americas New Business at SingleStore. I lead the solutions engineers who help enterprises adopt real-time analytics and AI, and I stay close to the work: executive discovery, architecture reviews, proofs of concept and production rollouts.
+>
+> Since joining SingleStore in 2024, I've contributed to more than $10M in ARR across 25+ enterprise engagements, earned President's Club for H1 FY26 with 228% ACV attainment, and built the discovery and benchmarking playbooks our team uses with AdTech, SalesTech, MarTech and EdTech companies. That work has produced about a 15% average revenue lift per rep for a SalesTech platform, more than $2M a year in savings for a product analytics platform that moved off Postgres, and real-time attribution pipelines that helped an AdTech company get acquired.
+>
+> Before SingleStore, I was a Solutions Architect at Amazon Web Services, where I built full-stack prototypes for customers and taught infrastructure as code to more than 50 architects. I also ran my own AWS consultancy for startups. I studied Computational and Applied Mathematics at the University of Washington.
+>
+> I write about real-time data architecture on the SingleStore blog and host CxO roundtables on making AI pay off. Outside work, I read, run and write.
+
+**Writing section intro:** Kevin Tran has published 13 articles on the SingleStore blog (2024–2026) about real-time data architecture for AI and analytics, including series on AdTech, EdTech, and SalesTech and revenue operations.
+
+**Speaking section intro:** Kevin Tran hosts executive boardroom sessions for CxO Institute on connecting enterprise data, analytics and AI in real time.
+
+**Projects section intro:** Hands-on builds from Kevin's AWS and SingleStore work, with source code on GitHub.
+
+**FAQ section** (visible on the page, with an `<h2>` reading "FAQ" and each question as an `<h3>`; answers in plain text):
+- **Who is Kevin Tran?** Kevin Tran is Manager of Solutions Engineering for Americas New Business at SingleStore, the real-time database company. He leads the solutions engineers who help enterprises adopt real-time analytics and AI. He was previously a Solutions Architect at Amazon Web Services.
+- **What does Kevin Tran write about?** Real-time data architecture for AI and analytics. His 13 articles on the SingleStore blog cover data freshness and identity resolution in AdTech, real-time feedback loops and security in EdTech, and why data speed matters for SalesTech and revenue-operations platforms.
+- **Where has Kevin Tran spoken?** He has hosted CxO Institute boardroom sessions for data and technology executives: at the Stanford Faculty Club in Palo Alto (September 2026) and at Chicago Booth's Gleacher Center (November 2026). Both covered connecting enterprise data, analytics and AI in real time.
+- **What results has Kevin Tran delivered?** At SingleStore he has contributed to more than $10M in ARR across 25+ enterprise engagements, and earned President's Club for H1 FY26 with 228% ACV attainment. Customer outcomes include about a 15% revenue lift per rep for a SalesTech platform and more than $2M in annual savings for a product analytics platform.
+- **What certifications has Kevin Tran earned?** Six AWS credentials: Solutions Architect – Professional, Machine Learning – Specialty, Data Analytics – Specialty, Developer – Associate, SysOps Administrator – Associate, and AWS TechU graduate. Say "earned", never "holds": some may have expired.
+- **How can I contact Kevin Tran?** Connect with him on LinkedIn (linkedin.com/in/ktptran) or use the Contact link on this page.
+
+### Off-site actions (Kevin does these; the agent lists them in the PR)
+
+Answer engines check facts across sources, so these matter about as much as the site itself:
+- [ ] Update the LinkedIn headline and experience to the new role, and add ktptran.xyz as the website in Contact info and Featured.
+- [ ] Ask SingleStore marketing to change his author-page title (currently "Solutions Engineer") and to add a short bio that links to ktptran.xyz and LinkedIn.
+- [ ] Add ktptran.xyz to the GitHub profiles `ktptran` and `s2-ktran`.
+- [ ] Verify the site in Google Search Console and Bing Webmaster Tools, and submit the sitemap. Use Search Console's AI features reports to measure results.
+- [ ] Once a month, ask ChatGPT, Perplexity, Claude, Gemini and Google AI Mode "Who is Kevin Tran at SingleStore?" and "Who writes about real-time data for AdTech?". Note whether the answers are correct and whether they cite ktptran.xyz.
+
 ## What's stale on the site, and what to change
 
-All site content lives in `frontend/src/app/data/data.tsx`, with copy hard-coded in the components.
+All site content lives in `frontend/src/app/data/data.tsx`, with copy hard-coded in the components. For items 1–3 and 7, the AEO section above takes precedence.
 
-1. **Hero** (`HeroSection.tsx`). The typing animation says "A Solutions Architect. / A Full-Stack Engineer." The tagline says "Applying the latest AI/ML & cloud technology…". Rewrite both around the real-time AI and analytics positioning. Lead with his current role, as set out under "Current role" above.
-2. **Metrics strip** (`achievementData`). It shows `20+ Projects / $4.1M+ ARR / 100% CSAT`, which is out of date.
-   - Bug: `parseInt("4.1")` renders **4**, not 4.1 (`AchievementsSection.tsx`). Use `parseFloat`, or keep to whole numbers.
-   - Suggested replacements: `$10M+ ARR influenced`, `228% ACV attainment` (or `President's Club`), `25+ enterprise engagements`, `13 published articles`. Pick 3 or 4.
-3. **About** (`AboutSection.tsx`). The bio still describes the AWS SA years. Rewrite it from "Who Kevin is now". Keep the closing personal line (reading, running, writing).
+1. **Hero** (`HeroSection.tsx`). Replace the copy with the draft copy, and follow technical requirement 1 (static `<h1>`).
+2. **Metrics strip** (`achievementData`, `AchievementsSection.tsx`). It currently shows `20+ Projects / $4.1M+ ARR / 100% CSAT`. Replace it with the metrics from the draft copy, rendered as text in the HTML (technical requirement 1).
+3. **About** (`AboutSection.tsx`). Replace it with the draft About copy.
 4. **Skills** (`skillsData`). The percentage bars look dated, and the list leaves out his current work. Add real-time analytics, SingleStore, Kafka/streaming, vector/RAG and AI agents, and keep AWS/IaC. Consider replacing the bars with plain grouped tags.
 5. **Projects** (`projectsData`). Add a new **Writing** section and a **Speaking** section ahead of Projects. Keep the existing projects but move them lower, and consider adding `s2-ktran/kinesis-lambda-singlestore`, `s2-ktran/mysql-rds-singlestore` and `ktptran/ktptran-aws-quick-starts`.
 6. **Nav** (`navLinks`). Add Writing and Speaking.
 7. **Metadata** (`meta` in data.tsx and `layout.tsx`).
-   - The title and description say "AWS Solutions Architect and Full-Stack Engineer". Update both.
-   - `robots` sets `nofollow, noarchive, nosnippet, noimageindex`, which hides the site from search previews. Don't change this yourself: it goes on the Needs Kevin list.
+   - The title and description say "AWS Solutions Architect and Full-Stack Engineer". Use the draft `<title>` and description instead.
+   - For robots, canonical and JSON-LD, follow technical requirements 2, 5 and 8.
    - The OG image `/images/projects/portfolio.png` is missing from `frontend/public/images/projects/`, so link previews are broken. Flag it, and add an image only if Kevin provides one.
 8. **Certifications** (`certs`). Keep all six badges, including any that have expired. Kevin decided this on 2026-12-13. The only change allowed here is the typo fix "Data ANalytics" → "Data Analytics" in the alt text.
 9. **Resume link** (Google Drive, hard-coded in `HeroSection.tsx`). It's probably outdated. Leave it, and flag it.
@@ -114,17 +247,53 @@ Out of scope unless Kevin asks: dependency upgrades (Next 14.1), CDK/infra chang
 
 ## Needs Kevin (put this checklist in the PR)
 
-Already decided (2026-12-13): the title is *Manager, Solutions Engineering, Americas New Business*, which is the head-of-SE role for that segment. No customers are named, the acquisition is described as "helped a company get acquired", and all certifications stay. Article images link to SingleStore's copies and are credited to SingleStore. Don't ask about these again.
+Already decided (2026-12-13): the title is *Manager, Solutions Engineering, Americas New Business*, which is the head-of-SE role for that segment. No customers are named, the acquisition is described as "helped a company get acquired", and all certifications stay. Article images link to SingleStore's copies and are credited to SingleStore. The site is to be AEO-ready, which means removing `nosnippet` and the other preview blocks from the robots tag. Don't ask about these again.
+
+- [ ] **Approve the draft copy** (title, description, hero, About, section intros, FAQ), or edit it.
+- [ ] **AI training crawlers** (GPTBot, ClaudeBot, Google-Extended, CCBot): allowed by default. Keep them allowed, or block them? Answer-engine search crawlers stay allowed either way.
+- [ ] **Location** (city or region): optional, but it helps engines tell this Kevin Tran apart from others. If Kevin supplies one, add `homeLocation` to the JSON-LD and mention it in About.
 
 - [ ] **Start date as Manager, SE, Americas New Business**, and whether it gets its own highlights (team size, scope) or a separate row from the Senior SE role.
 - [ ] **Vector Capital buyout line** ("helping support SingleStore's growth buyout by Vector Capital"): keep it off the site unless Kevin approves it.
 - [ ] **Metrics**: which 3 or 4 headline numbers to show.
 - [ ] **New resume PDF** link.
-- [ ] **OG/preview image** for link sharing.
-- [ ] **Search indexing**: remove `nofollow / nosnippet / noimageindex`?
+- [ ] **OG/preview image** for link sharing. It also gives AI answers an image of Kevin to show.
 - [ ] **Headshot**: is `kevin-tran.jpeg` still current?
 - [ ] Any webinar recordings or talk links to add to Speaking.
 
 ## Known gap in this research
 
 LinkedIn's activity feed requires a login, so only 2 of Kevin's own posts could be read: 17 Nov 2026 (CxO Chicago announcement) and 19 Aug 2026 (sharing his AdTech data-sync piece). Three posts by other accounts about him were also read. LinkedIn native articles (Pulse) came back empty. If Kevin exports his LinkedIn data (Settings → Data privacy → Get a copy of your data → Articles + Shares), use that export as the source for any posts section.
+
+## AEO sources read (2026-12-13)
+
+**Primary sources:**
+- Google Search Central, "Optimizing your website for generative AI features on Google Search": https://developers.google.com/search/docs/fundamentals/ai-optimization-guide
+- Google Search Central, "Profile Page (ProfilePage) structured data": https://developers.google.com/search/docs/appearance/structured-data/profile-page
+- OpenAI, "Overview of OpenAI crawlers": https://developers.openai.com/api/docs/bots
+- Jeremy Howard / Answer.AI, "The /llms.txt file" proposal: https://llmstxt.org/
+- Aggarwal et al., "GEO: Generative Engine Optimization" (arXiv 2311.09735): https://arxiv.org/abs/2311.09735
+
+**Industry guides:**
+- Sentic: https://sentic.io/blog/answer-engine-optimization/
+- Bigeye: https://www.bigeyeagency.com/insights/answer-engine-optimization-the-complete-guide-to-getting-your-brand-cited-by-ai-in-2026
+- AirOps (LinkedIn): https://www.linkedin.com/pulse/answer-engine-optimization-aeo-your-complete-guide-2026-airopshq-px0be
+- GrowthX: https://growthx.ai/learn/answer-engine-optimization-definition-tactics
+- Hacking Demand: https://hackingdemand.com/blog/aeo-get-cited-by-ai-search-2026
+- Pedowitz Group: https://www.pedowitzgroup.com/the-complete-guide-to-answer-engine-optimization-aeo
+- eMarketed: https://emarketed.com/ai/a-practical-guide-to-optimizing-for-ai-search/
+- Cross Globe Marketing: https://crossglobemarketing.com/blogs/geo-aeo-getting-your-brand-cited-by-ai-search/
+- r/Agentic_SEO AEO checklist: https://www.reddit.com/r/Agentic_SEO/comments/1un70jo/the_aeo_checklist_for_2026_how_to_get_cited_by/
+- Optimized Growth: https://optimizedgrowth.com/blog/answer-engine-optimization-2026-guide/
+- Web Powerhouse: https://www.webpowerhouse.net/blog/answer-engine-optimization
+- A Greater Star: https://agreaterstar.com/en/blog/seo-for-ai-search-engines-geo-aeo-2026/
+- Pranjali Sawant, on research into AI citations (a visible byline beats markup): https://www.linkedin.com/posts/pranjalisawant_aivisibility-geo-brandstrategy-activity-7513297115440250880-56r_
+- Webmaster Leo, AI SEO: https://www.webmasterleo.com/ai-seo/
+- Seeqly glossary: https://seeqly.ai/glossary
+- GetPicked glossary: https://www.getpicked.app/glossary
+- Kiran Mondal, on llms.txt: https://www.linkedin.com/posts/kiranmondal_seo-aiseo-geo-activity-7495424942264643585-1m9P
+- DevTune, AEO vs GEO vs SEO: https://devtune.ai/blog/aeo-vs-geo-vs-seo
+- Mahabul Islam, AI search optimization guide: https://mahabulseo.com/ai-search-optimization-guide/
+- MLforSEO, entity-based search: https://www.mlforseo.com/machine-learning-tutorials/entity-analysis/entity-based-search-in-the-llm-era/
+- Single Grain, schema for AI SEO: https://www.singlegrain.com/artificial-intelligence/how-schema-for-ai-seo-improves-generative-search-visibility/
+- AI Rank Lab, entity SEO: https://www.airanklab.com/blog/entity-seo-ai-search
