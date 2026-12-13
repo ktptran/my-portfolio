@@ -186,7 +186,14 @@ Not Kevin's: "Build and Deploy an App Prototype with an AI Agent using MCP" is b
 
 - **CxO Institute Chicago**, 18 Nov 2026, Chicago Booth Gleacher Center. Kevin hosted a CDO boardroom on real-time intelligence (operational data and analytics in one place, intelligence inside workflows, scaling real-time AI). SingleStore recap: https://www.linkedin.com/posts/singlestore_ai-is-moving-to-the-point-of-action-most-activity-7533560866747662337-L487 · Kevin's post: https://www.linkedin.com/posts/ktptran_excited-to-host-another-cxo-session-and-share-activity-7528503085489434625-WejI
 - **CxO Institute West Coast**, 30 Sep 2026, Stanford Faculty Club, Palo Alto. Boardroom session "Real-Time Intelligence: Connecting Enterprise Data, Analytics and AI": https://www.linkedin.com/posts/cxoinstitute_cxoinstitute-paloalto-sanfrancisco-activity-7510431904249298944-1iOt
-- His LinkedIn also mentions customer webinars and CxO roundtables. No public links were found, so add them only if Kevin supplies them.
+- **AI Readiness: Why Scaling AI Starts with Smarter Data**, 29 Oct 2025, executive networking dinner at Aerlume, Seattle, run by Common Sense Events. Kevin was listed as the "Solution Expert" (Solutions Engineer, SingleStore). Event page: https://www.commonsense.events/events/nl25-singlestore-ai-readiness-12/ · Image, linked from their server and never copied: https://www.commonsense.events/wp-content/uploads/2025/07/Featured-Image_Singlestore-Oct-29.jpg
+- **CxO Institute Advisory Faculty**, which is how CxO Institute lists Kevin: https://cxo-institute.com/community/speakers/210 (it shows the older title, Lead Solutions Engineer). Use it as the credential line in the Events panel.
+- **Tab name:** on the site this tab is **Events** (Kevin, 2026-12-13), with the intro "Executive roundtables I've hosted for SingleStore. Advisory Faculty, CxO Institute."
+- **Not found (2026-12-13):**
+  - singlestore.com/events lists no speakers.
+  - The webinar pages on events.singlestore.com return 403 to automated fetches.
+  - Web searches found no other SingleStore events naming Kevin.
+  - His LinkedIn mentions customer webinars, field events and technical workshops, but none are public with links. Add them only if Kevin supplies them.
 
 ## AEO: make the site easy for answer engines to cite
 
