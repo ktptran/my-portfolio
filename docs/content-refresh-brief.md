@@ -46,7 +46,7 @@ Update the site's content (and only the small code changes that content needs) s
        - Work · Writing: "Articles on real-time data and AI for technology leaders."
        - Work · Events: "Public, customer-facing interactions with C-level executives."
        - Work · Projects: "Hands-on builds ranging from data pipelines to computer vision."
-       - FAQ: "Quick answers about my background, focus and contact."
+       - FAQ: "Quick answers about my background, results and focus."
      - **No visible image credit line (Kevin, 2026-12-13):** this supersedes the earlier "credit © SingleStore" rule. Each Writing card links back to its original SingleStore article and loads SingleStore's own image from singlestore.com, which credits the source. Still never copy the images into the repo.
      - **Keep SingleStore mentions minimal (Kevin, 2026-12-13):** in visible copy, name SingleStore only in the hero headline ("Manager, Solutions Engineering · SingleStore").
        - Stat label: "ARR impacted"
@@ -79,13 +79,12 @@ Update the site's content (and only the small code changes that content needs) s
          - Cards become rows with a 112px thumbnail on the left. This cuts the fixed Work height on phones by about half.
        - `color-scheme: dark`, and a 2px `#121212` ring behind the focus outline.
        - Project images: Kafka on EC2, AI inventory detection and Community web platform now use text-free icon cards, on a dark gradient with a purple line icon. They replace a SingleStore logo, a slide showing an old title and email, and a group photo of other people. Generate equivalents as local images under `public/images/projects/`; these are Kevin's own, so they may live in the repo.
-     - **FAQ (Kevin, 2026-12-13): five questions.** Each answer opens with "Kevin Tran" so answer engines can quote it on its own. In order:
+     - **FAQ (Kevin, 2026-12-13): four questions.** "How do I reach Kevin Tran?" was dropped: the nav Contact, the "Get in touch" CTA and the footer links already cover it, and a fifth item left the two columns unbalanced. Put contact in JSON-LD (`sameAs`, plus `email` if Kevin wants) instead. Each answer opens with "Kevin Tran" so answer engines can quote it on its own. In order:
        1. Who is Kevin Tran?
        2. What results has Kevin Tran delivered?
        3. What has Kevin Tran built as a leader?
        4. What does Kevin Tran write and speak about?
-       5. How do I reach Kevin Tran?
-       Copy the exact wording from the preview. Mirror all five in the FAQPage JSON-LD.
+       Copy the exact wording from the preview. Mirror all four in the FAQPage JSON-LD.
      - **Kept as is (Kevin, 2026-12-13):**
        - The closing CTA copy stays.
        - Contact stays mailto-only. Don't show the email as plain text, to avoid scraping.
@@ -373,7 +372,7 @@ Most AI crawlers, such as OAI-SearchBot and PerplexityBot, read the raw HTML and
 }
 ```
 
-   Validate it with Google's Rich Results Test and the schema.org validator, and paste both results into the PR. Add `FAQPage` markup that mirrors the five visible Q&As word for word (Kevin's FAQ decision, 2026-12-13). Google limits FAQ rich results to government and health sites, but other answer engines still parse it, and it costs nothing.
+   Validate it with Google's Rich Results Test and the schema.org validator, and paste both results into the PR. Add `FAQPage` markup that mirrors the four visible Q&As word for word (Kevin's FAQ decision, 2026-12-13). Google limits FAQ rich results to government and health sites, but other answer engines still parse it, and it costs nothing.
 9. **`llms.txt` (low impact, optional).** Google says it doesn't use this file. Some other AI agents might. If you add it, put a short Markdown fact sheet at `frontend/public/llms.txt`, following llmstxt.org: an H1 with the name, a one-line blockquote summary, and link lists for Writing, Speaking and Profiles. It must be built from the same facts as the page, so update both together.
 
 ### Writing rules for every piece of copy
