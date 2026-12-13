@@ -91,8 +91,7 @@ Update the site's content (and only the small code changes that content needs) s
        - Contact stays mailto-only. Don't show the email as plain text, to avoid scraping.
      - **Leadership facts (Kevin, 2026-12-13):** he leads a team of 8 solutions engineers for Americas New Business, starting December 2026, and is based in Seattle, WA.
        - Hero tagline (Kevin's own words, final): "I lead a team of 8 Solutions Engineers for the Americas new business motion, turning real-time data and AI into revenue." It doesn't mention AWS; the About paragraph carries that now.
-       - "Teams that scale" card: "A team of 8 SEs, playbooks and a certification program."
-       - FAQ "Who is…" says "Seattle-based". FAQ "built as a leader" opens "Since December 2026, Kevin Tran has led a team of 8 solutions engineers for Americas new business."
+       - FAQ "Who is…" says "Seattle-based". FAQ "built as a leader" opens "Kevin Tran leads a team of 8 solutions engineers for Americas new business." with no date (see Round 5).
        - Footer: "© 2026 Kevin Tran · Seattle, WA · Last updated December 2026".
        - JSON-LD Person: add `homeLocation` (Place, "Seattle, WA", US). Add `jobTitle` "Manager, Solutions Engineering, Americas New Business".
      - **Text fills the layout width (Kevin, 2026-12-13).** Text that stopped short of the full-width cards beside it looked unfinished.
@@ -121,6 +120,11 @@ Update the site's content (and only the small code changes that content needs) s
          - Each phrase is no-wrap (© 2026 Kevin Tran / Seattle, WA / Last updated…).
          - Links are quiet: `#ADB7BE`, 14px, a subtle underline, and a 24px-tall tap target.
        - Visible text uses curly apostrophes (’).
+       - Kevin's copy decisions after the re-review:
+         - The leadership FAQ drops the start date: "Kevin Tran leads a team of 8 solutions engineers for Americas new business. Before that he launched…". The December 2026 date stays in the career table and the JSON-LD only.
+         - The "Teams that scale" card goes back to "Playbooks, onboarding and an SE certification program.", so "team of 8" appears only in the hero and the FAQ.
+         - The FAQ results answer adds the AdTech outcome: "…and he built the real-time attribution pipelines that helped an AdTech company get acquired." The company stays unnamed.
+         - All five projects use the dark-gradient icon cards: MySQL is a database→database sync icon, and the appointment study is a bar chart with a trend line. Generate local equivalents under `public/images/projects/`.
      - **Card layout (Kevin, 2026-12-13):** every card in every tab uses the same order below the image:
        1. Title (16px/600, white).
        2. Sub-description (14px, `#ADB7BE`). Writing: the date ("Aug 2026"). Events: the date ("Nov 2026"). Projects: the one-line description.
