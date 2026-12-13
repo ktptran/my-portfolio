@@ -55,6 +55,30 @@ Update the site's content (and only the small code changes that content needs) s
        - Project titles: "MySQL RDS data integration"; "Kafka ingest into real-time database pipelines."
        - Allowed exceptions: real article titles, link URLs, and JSON-LD `worksFor` (machine-readable, which helps AEO).
        - Where the Draft copy section below conflicts with these rules, the rules win.
+     - **Round 4 (2026-12-13): review refinements Kevin approved.** Three reviews informed this round: a portfolio expert, design research on 50 sources, and a YC recruiter. Their reports were scratch files and are not in the repo. The preview is the source of truth; port exactly what it shows.
+       - Hero h1 is `Hello, I'm</span> Kevin Tran`. Keep the space after the span so extracted text doesn't read "I'mKevin".
+       - Hero tagline: "I lead Americas new-business solutions engineering, turning real-time data and AI into revenue. Previously a Solutions Architect at AWS."
+       - Stats: **$14M+** "ARR influenced" · **228%** "ACV attainment · President's Club H1 FY26" · **25+** "Enterprise engagements & POCs". The "13 articles" stat is gone; the Writing tab shows them.
+       - About paragraph: "I help enterprises put real-time analytics and AI into production, from executive discovery to proof of concept to adoption. I build with AI every day, from prototypes in Claude Code to agents connected to live data."
+       - Proof cards replace the principle copy, with no customers named:
+         - "Proof over slides": "POCs that cut one platform's costs by $2M+ a year."
+         - "Business value first": "Architecture tied to a ~15% revenue lift per rep."
+         - "Teams that scale": "Playbooks, onboarding and an SE certification program."
+       - Credentials card: "6 AWS credentials" (non-breaking space), with "Professional, Specialty, Associate and TechU · verified on Credly". TechU is a graduate badge, not a certification.
+       - FAQ "What does he write and speak about?" ends "…in published articles, CxO Institute boardrooms in Chicago and Palo Alto, and executive dinners in Seattle and Los Angeles." He hosted the boardrooms; at the dinners he was the featured solution expert.
+       - Footer: "© 2026 Kevin Tran · Last updated December 2026" on the left. On the right, inline links: LinkedIn · GitHub (ktptran) · Author page (singlestore.com/blog/author/kevin-tran/) · Resume.
+       - Gradient on primary buttons only: hero "Connect on LinkedIn" and CTA "Get in touch". Nav Contact is an outline button (`#C084FC` border). The selected tab is `#2A1F3D` fill with a `#C084FC` border.
+       - Tabs follow the WAI-ARIA tabs pattern:
+         - Roving `tabindex` (0 on the selected tab, -1 on the others).
+         - `aria-controls`/`aria-labelledby` between tabs and panels.
+         - ←/→/Home/End switch tabs and move focus.
+       - Pager: after Previous/Next, focus moves to the panels wrapper (`tabindex=-1`, `scroll-margin-top:88px`). It scrolls into view if its top is off-screen.
+       - Card grids use `minmax(min(300px,100%),1fr)` so they never overflow below 348px.
+       - Mobile (≤640px):
+         - Nav links don't wrap (gap 16px, 14px type, smaller Contact pill).
+         - Cards become rows with a 112px thumbnail on the left. This cuts the fixed Work height on phones by about half.
+       - `color-scheme: dark`, and a 2px `#121212` ring behind the focus outline.
+       - Project images: Kafka on EC2, AI inventory detection and Community web platform now use text-free icon cards, on a dark gradient with a purple line icon. They replace a SingleStore logo, a slide showing an old title and email, and a group photo of other people. Generate equivalents as local images under `public/images/projects/`; these are Kevin's own, so they may live in the repo.
      - **Card layout (Kevin, 2026-12-13):** every card in every tab uses the same order below the image:
        1. Title (16px/600, white).
        2. Sub-description (14px, `#ADB7BE`). Writing: the date ("Aug 2026"). Events: the date ("Nov 2026"). Projects: the one-line description.
