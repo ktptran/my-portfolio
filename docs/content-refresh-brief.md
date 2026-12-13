@@ -55,6 +55,9 @@ Update the site's content (and only the small code changes that content needs) s
        - Project titles: "MySQL RDS data integration"; "Kafka ingest into real-time database pipelines."
        - Allowed exceptions: real article titles, link URLs, and JSON-LD `worksFor` (machine-readable, which helps AEO).
        - Where the Draft copy section below conflicts with these rules, the rules win.
+     - **FAQ and inline links (Kevin, 2026-12-13):**
+       - FAQ questions are 18px/600 and answers 17px, the same size as the subheaders.
+       - Text links inside a sentence (for example "LinkedIn or email" in the FAQ) must look like links: `#C084FC`, 1px underline offset 3px, weight 500, turning white on hover. Plain-colored links read as body text.
      - **Fixed Work height (Kevin, 2026-12-13):** switching tabs or pages must never change the height of the Work section.
        - Render all three tab panels, and all three subheaders, in one CSS grid cell (`display:grid` on the wrapper, `grid-area:1/1` on each child). Hide the inactive ones with `visibility:hidden` and `aria-hidden="true"`; this also takes them out of the tab order. The area is then always as tall as the tallest panel.
        - Inactive panels hold their first page (up to 6 cards), so they reserve the same space.
