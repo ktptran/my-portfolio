@@ -79,6 +79,17 @@ Update the site's content (and only the small code changes that content needs) s
          - Cards become rows with a 112px thumbnail on the left. This cuts the fixed Work height on phones by about half.
        - `color-scheme: dark`, and a 2px `#121212` ring behind the focus outline.
        - Project images: Kafka on EC2, AI inventory detection and Community web platform now use text-free icon cards, on a dark gradient with a purple line icon. They replace a SingleStore logo, a slide showing an old title and email, and a group photo of other people. Generate equivalents as local images under `public/images/projects/`; these are Kevin's own, so they may live in the repo.
+     - **FAQ (Kevin, 2026-12-13): five questions.** Each answer opens with "Kevin Tran" so answer engines can quote it on its own. In order:
+       1. Who is Kevin Tran?
+       2. What results has Kevin Tran delivered?
+       3. What has Kevin Tran built as a leader?
+       4. What does Kevin Tran write and speak about?
+       5. How do I reach Kevin Tran?
+       Copy the exact wording from the preview. Mirror all five in the FAQPage JSON-LD.
+     - **Kept as is (Kevin, 2026-12-13):**
+       - The closing CTA copy stays.
+       - Contact stays mailto-only. Don't show the email as plain text, to avoid scraping.
+     - **Pending from Kevin:** team size, start date as manager, and location. Once he sends them they go in the hero tagline or the "Teams that scale" card, the "built as a leader" FAQ answer, and JSON-LD `address`.
      - **Card layout (Kevin, 2026-12-13):** every card in every tab uses the same order below the image:
        1. Title (16px/600, white).
        2. Sub-description (14px, `#ADB7BE`). Writing: the date ("Aug 2026"). Events: the date ("Nov 2026"). Projects: the one-line description.
