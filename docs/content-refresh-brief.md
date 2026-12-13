@@ -21,7 +21,7 @@ Update the site's content (and only the small code changes that content needs) s
    - **Scrolling:** nav links scroll smoothly to their section instead of jumping. Use `html { scroll-behavior: smooth }`, plus a `scroll-margin-top` the height of the sticky nav, and respect `prefers-reduced-motion`.
    - **Resume:** keep the existing Google Drive link.
    - **ARR:** one combined figure, **$14M+ ARR impacted across AWS and SingleStore**. That's $10M+ at SingleStore (LinkedIn) plus the $4.1M+ the old site showed for his pre-SingleStore work.
-   - **Hero:** the role line reads "Manager, Solutions Engineering @ SingleStore". Remove the career-path line, and the career timeline isn't needed.
+   - **Hero:** the role line reads "Manager, Solutions Engineering · SingleStore". Remove the career-path line, and the career timeline isn't needed.
    - **Work section:** one switcher with three tabs, Writing (default), Speaking and Projects.
      - Build it as a small client component, with `<button aria-pressed>` for the tabs.
      - **Render all three panels in the server HTML and only toggle which one is visible** (the `hidden` attribute or a CSS class). Never mount a panel conditionally, or crawlers will miss the articles, talks and projects.
@@ -48,7 +48,7 @@ Update the site's content (and only the small code changes that content needs) s
        - Work · Projects: "Hands-on builds ranging from data pipelines to computer vision."
        - FAQ: "Quick answers about my background, focus and contact."
      - **No visible image credit line (Kevin, 2026-12-13):** this supersedes the earlier "credit © SingleStore" rule. Each Writing card links back to its original SingleStore article and loads SingleStore's own image from singlestore.com, which credits the source. Still never copy the images into the repo.
-     - **Keep SingleStore mentions minimal (Kevin, 2026-12-13):** in visible copy, name SingleStore only in the hero headline ("Manager, Solutions Engineering @ SingleStore").
+     - **Keep SingleStore mentions minimal (Kevin, 2026-12-13):** in visible copy, name SingleStore only in the hero headline ("Manager, Solutions Engineering · SingleStore").
        - Stat label: "ARR impacted"
        - About: "I lead solutions engineering for new business, helping…"
        - FAQ: "A solutions engineering leader and former AWS Solutions Architect…" and "in published articles and at executive roundtables…"
@@ -99,6 +99,28 @@ Update the site's content (and only the small code changes that content needs) s
        - About paragraph: full width, as a lead at `clamp(1.0625rem, 0.95rem + 0.5vw, 1.25rem)` / 1.6. It is short, so the long line is fine.
        - FAQ: the section spans the full width. The Q&As sit in a 2-column grid (`repeat(auto-fit,minmax(min(420px,100%),1fr))`, gap 28px 48px). Each answer keeps a readable line length, and it drops to one column on phones.
        - The hero tagline keeps its 520px limit, because it sits beside the headshot.
+     - **Round 5 (2026-12-13): re-review fixes.** All three reviewers re-read the page; these fixes went into the preview.
+       - Role line: back to "Manager, Solutions Engineering · SingleStore" (Kevin, after the recruiter review).
+       - Accuracy:
+         - The $2M+ came from a migration off Postgres, not POCs. Card: "A migration off Postgres that saves one platform $2M+ a year."
+         - FAQ results: "His work moving a product analytics platform off Postgres cut its costs by $2M+ a year, and he helped a SalesTech platform ship features faster, lifting its users' revenue by about 15%."
+       - Proof cards are no longer boxes. Each has a 2px `#9333EA` top rule and no background, so only clickable things look like cards. Gap 24px 32px.
+       - Stats: the 228% label is "ACV attainment", with "President's Club H1 FY26" on a second line (13px, `#C084FC`). On phones the stats are rows (number 28px, label beside it).
+       - FAQ: CSS columns (`columns:2 420px; column-gap:48px`, items `break-inside:avoid`) instead of a grid, so there are no gaps.
+       - Mobile (≤640px):
+         - The headshot moves above the name at 112px.
+         - Sections are 64px apart.
+         - Card thumbnails keep 1.9:1 at 120px wide, so image text isn't sliced.
+         - At ≤360px the nav tightens further.
+       - Images:
+         - Events images have `alt=""`, because the card title names the link and the alt text was being read first.
+         - Hero alt is "Kevin Tran".
+         - Project images sit on a `#1F1F23` surface, not white. They have width/height attributes plus `height:auto`; without `height:auto` the 316px attribute stretches them.
+       - Card hover gives a `#1E1E22` background. The Work panels wrapper is `aria-label="Work items"` and shows a visible focus ring after Previous/Next. Its scroll respects `prefers-reduced-motion`.
+       - Footer:
+         - Each phrase is no-wrap (© 2026 Kevin Tran / Seattle, WA / Last updated…).
+         - Links are quiet: `#ADB7BE`, 14px, a subtle underline, and a 24px-tall tap target.
+       - Visible text uses curly apostrophes (’).
      - **Card layout (Kevin, 2026-12-13):** every card in every tab uses the same order below the image:
        1. Title (16px/600, white).
        2. Sub-description (14px, `#ADB7BE`). Writing: the date ("Aug 2026"). Events: the date ("Nov 2026"). Projects: the one-line description.
@@ -190,7 +212,7 @@ Don't use these:
 
 **Current role:** Kevin confirmed this on 2026-12-13. It's newer than his LinkedIn, which still says Senior Solutions Engineer.
 - **Formal title:** Manager, Solutions Engineering, Americas New Business, at SingleStore. Use this exact wording in the career/experience list.
-- **What the role is:** he heads solutions engineering for the Americas New Business segment. The hero uses the shorter, more general "Manager, Solutions Engineering @ SingleStore" (Kevin's choice, 2026-12-13). Never write "Head of Solutions Engineering, SingleStore", because that would read as company-wide.
+- **What the role is:** he heads solutions engineering for the Americas New Business segment. The hero uses the shorter, more general "Manager, Solutions Engineering · SingleStore" (Kevin's choice, 2026-12-13). Never write "Head of Solutions Engineering, SingleStore", because that would read as company-wide.
 
 **Positioning, in one line:** He leads SingleStore's Americas New Business solutions engineering team and helps enterprise teams turn real-time data and AI into revenue, from executive discovery through to production adoption.
 
@@ -347,7 +369,7 @@ Most AI crawlers, such as OAI-SearchBot and PerplexityBot, read the raw HTML and
 }
 ```
 
-   Validate it with Google's Rich Results Test and the schema.org validator, and paste both results into the PR. Don't add `FAQPage` markup: Google shows FAQ rich results only for government and health sites, so the visible FAQ section does the work.
+   Validate it with Google's Rich Results Test and the schema.org validator, and paste both results into the PR. Add `FAQPage` markup that mirrors the five visible Q&As word for word (Kevin's FAQ decision, 2026-12-13). Google limits FAQ rich results to government and health sites, but other answer engines still parse it, and it costs nothing.
 9. **`llms.txt` (low impact, optional).** Google says it doesn't use this file. Some other AI agents might. If you add it, put a short Markdown fact sheet at `frontend/public/llms.txt`, following llmstxt.org: an H1 with the name, a one-line blockquote summary, and link lists for Writing, Speaking and Profiles. It must be built from the same facts as the page, so update both together.
 
 ### Writing rules for every piece of copy
