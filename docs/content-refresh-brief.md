@@ -25,6 +25,25 @@ Update the site's content (and only the small code changes that content needs) s
    - **Work section:** one switcher with three tabs, Writing (default), Speaking and Projects.
      - Build it as a small client component, with `<button aria-pressed>` for the tabs.
      - **Render all three panels in the server HTML and only toggle which one is visible** (the `hidden` attribute or a CSS class). Never mount a panel conditionally, or crawlers will miss the articles, talks and projects.
+   **Round 3 (2026-12-13):**
+   - **Palette:** the original palette is back. The display text uses a purple-to-pink gradient (`#C084FC` → `#DB2777`) on a "Hello, I'm" line above "Kevin Tran", and the `h1` contains both. Borders are `#33353F` and cards are `#181818`.
+   - **Button gradient:** keep the same hues, darkened so white text passes 4.5:1: `#2563EB → #9333EA → #DB2777`. The old `#3B82F6 → #A855F7 → #EC4899` stops fail contrast (3.5–4.0:1).
+   - **Certifications** sit in a card at the end of About: "6× AWS Certified" on the left, and six 64px badges on the right, each linking to its Credly page. Order them by level: Professional, the Specialties, the Associates, then TechU. Badges get a 150ms lift on hover and a visible focus ring. On mobile they wrap under the text.
+   - **Work cards are image cards** at about a 1.9:1 image ratio, in an `auto-fill, minmax(300px,1fr)` grid. Kevin asked for images, which overrides the research's suggestion to keep plain rows. Image sources:
+     - *Articles:* SingleStore's own `card_image` URLs from the JSON (linked, never copied).
+     - *Talks:* the images on the LinkedIn posts, linked from LinkedIn's servers and never copied:
+       - Chicago (photo of Kevin at the boardroom): `https://media.licdn.com/dms/image/v2/D4E10AQE3QThexvay-A/image-shrink_800/B4EaIyVrGTHUAk-/0/1796140872884?e=2147483647&v=beta&t=aZnOzrNl32lPMqCCiVZh_2A1bhmL69QvUcn18SZ1cNE`
+       - Palo Alto (speaker card): `https://media.licdn.com/dms/image/v2/D4D22AQEZI96dxnd8cw/feedshare-shrink_1280/B4DaDpQM67JEAQ-/0/1790619734198?e=2147483647&v=beta&t=uOX3iluzI8YCvWld1aVWKfFtE9bn2HtzeRH2JUBZ9rw`
+       - If a URL breaks, fall back to a text-only card. Add `media.licdn.com` to `remotePatterns` if `next/image` needs it.
+     - *Projects:* the existing `public/images/projects/*` files, plus the MySQL RDS project, which uses its article's SingleStore card image. The five projects are: MySQL RDS → SingleStore, Kafka on EC2 with Terraform, AI inventory detection, Community web platform, and Appointment scheduling study.
+   - **Design system** (from 20 design sources: NN/g, Smashing, web.dev, W3C, Material, Refactoring UI):
+     - Spacing scale 8/16/24/32/48/64/96: sections 96px apart (64px on mobile), cards padded 24px.
+     - Fluid type: h1 `clamp(2.5rem,1.6rem+3.6vw,3.75rem)`; h2 `clamp(1.75rem,1.4rem+1.2vw,2.25rem)`; body 17px/1.65 with paragraphs capped at 65ch.
+     - Stats in `tabular-nums` at 40px/700.
+     - Work tabs use real `tablist`/`tab`/`tabpanel` roles with `aria-selected` and arrow-key support. Unselected tabs get a `#6B7280` border, which passes 3:1.
+     - `:focus-visible` gets a 2px `#C084FC` outline with a 3px offset.
+     - The sticky nav is 80% opaque with an 8px backdrop blur.
+     - Hover transitions run 150ms ease-out, and all motion stops under `prefers-reduced-motion`.
 2. **Port the approved preview to the real site.** Work on the branch `content-refresh-2026`. The approved preview is the spec for layout, copy and order. This brief is the spec for facts, the decisions Kevin has made, and the AEO requirements. If the preview and the brief disagree on a fact, the brief wins, and the PR says so.
    - Keep the existing stack: Next.js app router, Tailwind, and the current palette (`primary` = purple, `secondary` = pink, `#121212` background, `#ADB7BE` body text).
    - Move all content into `data/data.tsx`, so that later content updates are data-only edits.
