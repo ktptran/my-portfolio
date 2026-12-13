@@ -41,6 +41,11 @@ Update the site's content (and only the small code changes that content needs) s
      - Fluid type: h1 `clamp(2.5rem,1.6rem+3.6vw,3.75rem)`; h2 `clamp(1.75rem,1.4rem+1.2vw,2.25rem)`; body 17px/1.65 with paragraphs capped at 65ch.
      - Stats in `tabular-nums` at 40px/700.
      - Work tabs use real `tablist`/`tab`/`tabpanel` roles with `aria-selected` and arrow-key support. Unselected tabs get a `#6B7280` border, which passes 3:1.
+     - **Pagination (Kevin, 2026-12-13):** each Work tab shows at most 6 cards, newest first, so all three tabs stay the same height.
+       - Below the grid: a "Showing 1–6 of 13" count (`aria-live="polite"`, tabular-nums), then Previous / "Page 1 of 3" / Next buttons. At either end the button that can't move gets `aria-disabled` and a dimmed style.
+       - Hide the controls when a tab has 6 items or fewer; today only Writing (13) needs them.
+       - Switching tabs resets to page 1.
+       - SEO/AEO: every article link must stay in the server HTML. Render all items and hide the ones off the current page with client state, or link to `?page=2`. Never fetch the later pages only on click.
      - `:focus-visible` gets a 2px `#C084FC` outline with a 3px offset.
      - The sticky nav is 80% opaque with an 8px backdrop blur.
      - Hover transitions run 150ms ease-out, and all motion stops under `prefers-reduced-motion`.
