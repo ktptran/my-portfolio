@@ -83,7 +83,7 @@ Update the site's content (and only the small code changes that content needs) s
        1. Who is Kevin Tran?
        2. What results has Kevin Tran delivered?
        3. What has Kevin Tran built as a leader?
-       4. What does Kevin Tran write and speak about?
+       4. What does Kevin Tran speak about?
        Copy the exact wording from the preview. Mirror all four in the FAQPage JSON-LD.
      - **Kept as is (Kevin, 2026-12-13):**
        - The closing CTA copy stays.
@@ -124,9 +124,15 @@ Update the site's content (and only the small code changes that content needs) s
          - 228% "ACV attainment" / "President's Club H1 FY26".
          - 25+ "Enterprise engagements & POCs" / "100% CSAT score". Kevin confirmed the CSAT belongs to these enterprise engagements.
        - Contact stays email (mailto) for both nav Contact and "Get in touch" (Kevin, 2026-12-13).
+       - FAQ fine-tuning (Kevin, 2026-12-13):
+         - "GTMTech" is one word everywhere.
+         - Leader answer: "Kevin Tran leads a team of 8 solutions engineers for SingleStore’s Americas new business. Before that he launched a GTMTech pod…". Naming SingleStore here is Kevin's choice.
+         - "What does Kevin Tran speak about?": "Kevin Tran speaks about real-time data architecture for AI across tech verticals, at executive boardrooms and dinners, and in published articles." Use no vertical list and no cities.
+         - Results answer, framed as a technical advisor on the product without naming SingleStore: "As a technical advisor on real-time data platforms, Kevin Tran has influenced $14M+ in ARR and reached 228% ACV attainment, earning President’s Club in H1 FY26. He guided a product analytics platform’s migration off Postgres that cuts its costs by $2M+ a year, helped a SalesTech platform ship features faster and lift its users’ revenue by about 15%, and architected the real-time attribution pipelines that helped an AdTech company get acquired."
+       - Section spacing: 80px between sections on desktop (was 96) and 56px on mobile (was 64). The CTA margin matches.
        - Kevin's copy decisions after the re-review:
          - The leadership FAQ drops the start date: "Kevin Tran leads a team of 8 solutions engineers for Americas new business. Before that he launched…". The December 2026 date stays in the career table and the JSON-LD only.
-         - The "Teams that scale" card reads "Playbooks, repeatable POC flywheels and an SE certification program." (Kevin's wording), so "team of 8" appears only in the hero and the FAQ.
+         - The "Teams that scale" card reads "Playbooks, repeatable POC flywheels, and an SE certification program." (Kevin's wording), so "team of 8" appears only in the hero and the FAQ.
          - The FAQ results answer adds the AdTech outcome: "…and he built the real-time attribution pipelines that helped an AdTech company get acquired." The company stays unnamed.
          - All five projects use the dark-gradient icon cards: MySQL is a database→database sync icon, and the appointment study is a bar chart with a trend line. Generate local equivalents under `public/images/projects/`.
      - **Card layout (Kevin, 2026-12-13, revised):** to cut dead space, every card below the image is:
@@ -232,7 +238,7 @@ Don't use these:
 |---|---|---|---|
 | Dec 2026 to now | Manager, Solutions Engineering, Americas New Business | SingleStore | Leads a team of 8 solutions engineers for Americas New Business (Kevin, 2026-12-13). |
 | Apr 2026 to **confirm** | Senior Solutions Engineer, GTM Tech & EdTech Lead | SingleStore | Leads the modernization of SingleStore Spaces into a product-led-growth, self-guided enablement platform. Influenced $3M+ in revenue across strategic and enterprise accounts. Onboarded 4 SEs and built a certification program for future SE/FDE hires. |
-| Jun 2024 to Apr 2026 | Strategic Solutions Engineer | SingleStore | Influenced $10M+ ARR through 25+ engagements and POCs. Launched a GTM Tech pod (AdTech, SalesTech, MarTech). Field events reached 52% attendee-to-first-meeting and 63% meeting-to-opportunity conversion. President's Club H1 FY26, with $2M+ ACV closed. |
+| Jun 2024 to Apr 2026 | Strategic Solutions Engineer | SingleStore | Influenced $10M+ ARR through 25+ engagements and POCs. Launched a GTMTech pod (AdTech, SalesTech, MarTech). Field events reached 52% attendee-to-first-meeting and 63% meeting-to-opportunity conversion. President's Club H1 FY26, with $2M+ ACV closed. |
 | Jul 2020 to Jun 2024 | Solutions Architect (independent) | ktptran LLC | Built AWS architectures for 5 startup clients (100% client satisfaction) and onboarded 25 early-stage teams to AWS. |
 | Jan 2021 to Feb 2023 | Solutions Architect | Amazon Web Services | Built 6 full-stack React prototypes and turned 3 into 1-click deployable solutions. Internal quality tooling produced 5,000+ automated recommendations across 50+ projects. Taught IaC (CDK/CloudFormation) to 50+ SAs. Interviewed 25+ TechU candidates. |
 | 2018 to 2020 | IT Help Desk | UW College of Education | |
