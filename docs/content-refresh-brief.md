@@ -51,7 +51,12 @@ Author page: https://www.singlestore.com/blog/author/kevin-tran/
 
 **Use the data file. Don't re-scrape.** [docs/content/singlestore-articles.json](content/singlestore-articles.json) holds, for each article: title, URL, publish date, read time, series, summary (the article's own meta description, to use word for word as the card text), card image, in-article figures, and the sources the article cites.
 
-**Assets already in the repo:** each article's card image (the 1200×630 share image, with SingleStore branding and the title) is at `frontend/public/images/writing/<slug>.webp`. Use these as the Writing card thumbnails, and link each card to the SingleStore article. The in-article diagrams are listed in the JSON under `figures` with their source URLs. They aren't downloaded, and they don't go on the site unless Kevin asks.
+**Images: link to SingleStore's own copies. Never copy them into this repo.** Kevin decided this on 2026-12-13, to avoid keeping a second copy, and the credit stays with SingleStore.
+- `card_image` in the JSON is the full singlestore.com URL of each article's share image (1200×630, with SingleStore branding and the title). Use that URL directly as the thumbnail, and link each card to the article.
+- Put a visible credit on the Writing section, for example "Articles and images © SingleStore, published on singlestore.com/blog".
+- `next.config.mjs` already sets `images: { unoptimized: true }`, so `next/image` should load the outside URLs without a `remotePatterns` entry. Confirm the thumbnails show in `npm run build` / `npm run dev`. If they don't, add `remotePatterns` for `www.singlestore.com` under `/assets/img/**` rather than downloading the files. Give each image width and height so the layout doesn't jump while it loads, and set `alt` to the article title.
+- If a SingleStore image URL stops working, show a plain text card with no image. Never swap in a local copy.
+- The diagrams inside the articles are listed under `figures` in the JSON. They don't go on the site unless Kevin asks.
 
 Suggested build: add an `articlesData` export to `data.tsx` from the JSON. Render a Writing section grouped by `series` (`adtech`, `edtech`, `salestech-revops`, `hands-on`), newest first, each card showing the image, title, date, read time and summary. Open the links in a new tab, the same way the project cards do.
 
@@ -109,10 +114,9 @@ Out of scope unless Kevin asks: dependency upgrades (Next 14.1), CDK/infra chang
 
 ## Needs Kevin (put this checklist in the PR)
 
-Already decided (2026-12-13): the title is *Manager, Solutions Engineering, Americas New Business*, which is the head-of-SE role for that segment. No customers are named, the acquisition is described as "helped a company get acquired", and all certifications stay. Don't ask about these again.
+Already decided (2026-12-13): the title is *Manager, Solutions Engineering, Americas New Business*, which is the head-of-SE role for that segment. No customers are named, the acquisition is described as "helped a company get acquired", and all certifications stay. Article images link to SingleStore's copies and are credited to SingleStore. Don't ask about these again.
 
 - [ ] **Start date as Manager, SE, Americas New Business**, and whether it gets its own highlights (team size, scope) or a separate row from the Senior SE role.
-- [ ] **Article card images**: they carry SingleStore branding and are hosted from this repo. Kevin confirms that's fine, or switches them to link to SingleStore's own copies.
 - [ ] **Vector Capital buyout line** ("helping support SingleStore's growth buyout by Vector Capital"): keep it off the site unless Kevin approves it.
 - [ ] **Metrics**: which 3 or 4 headline numbers to show.
 - [ ] **New resume PDF** link.
