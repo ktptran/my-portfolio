@@ -15,6 +15,16 @@ Update the site's content (and only the small code changes that content needs) s
 ## Workflow: preview first, then the real site
 
 1. **Preview (done, under refinement).** The rough draft lives on Claude pages: https://claude.ai/artifact/HRmBkfKDFrr3iN76n3y7Fc. Kevin reviews it and leaves comments there, and the draft is revised until he approves it. **Don't change the site code until he does.**
+   **Kevin's revision notes (2026-12-13, round 2). These change the earlier draft copy:**
+   - **Copy:** keep it short and general, and keep the About short. **The preview's copy replaces the "Draft copy" section further down.** The AEO rules (answer-first, server-rendered text, JSON-LD) still apply.
+   - **Logo:** keep `logo.png` top-left in the nav, as on the current site.
+   - **Scrolling:** nav links scroll smoothly to their section instead of jumping. Use `html { scroll-behavior: smooth }`, plus a `scroll-margin-top` the height of the sticky nav, and respect `prefers-reduced-motion`.
+   - **Resume:** keep the existing Google Drive link.
+   - **ARR:** one combined figure, **$14M+ ARR impacted across AWS and SingleStore**. That's $10M+ at SingleStore (LinkedIn) plus the $4.1M+ the old site showed for his pre-SingleStore work.
+   - **Hero:** the role line reads "Manager, Solutions Engineering · SingleStore". Remove the career-path line, and the career timeline isn't needed.
+   - **Work section:** one switcher with three tabs, Writing (default), Speaking and Projects.
+     - Build it as a small client component, with `<button aria-pressed>` for the tabs.
+     - **Render all three panels in the server HTML and only toggle which one is visible** (the `hidden` attribute or a CSS class). Never mount a panel conditionally, or crawlers will miss the articles, talks and projects.
 2. **Port the approved preview to the real site.** Work on the branch `content-refresh-2026`. The approved preview is the spec for layout, copy and order. This brief is the spec for facts, the decisions Kevin has made, and the AEO requirements. If the preview and the brief disagree on a fact, the brief wins, and the PR says so.
    - Keep the existing stack: Next.js app router, Tailwind, and the current palette (`primary` = purple, `secondary` = pink, `#121212` background, `#ADB7BE` body text).
    - Move all content into `data/data.tsx`, so that later content updates are data-only edits.
@@ -28,9 +38,37 @@ Update the site's content (and only the small code changes that content needs) s
    - Run Lighthouse for SEO and accessibility, and put the scores in the PR.
 4. **PR.** Open it from `content-refresh-2026` with the Needs Kevin checklist, screenshots and the verification results. Kevin merges, and merging is the deploy.
 
-## Agent tooling (proposed; install only after Kevin approves)
+## CI/CD and code practices
+
+Kevin asked on 2026-12-13 for CI/CD best practice throughout. Ship these in the same PR:
+
+- **Branch and PR flow.** Keep work on feature branches, with small, focused commits using conventional prefixes (`feat:`, `fix:`, `docs:`, `chore:`, `refactor:`), the same as the repo's history. Never push to `master`, which deploys through Amplify.
+- **PR checks in GitHub Actions.** Add `.github/workflows/ci.yml`. It runs on `pull_request` and on pushes to non-master branches, with Node pinned through `.nvmrc` and npm caching. Steps, all in `frontend/`:
+  1. `npm ci`
+  2. `npm run lint`
+  3. `npx tsc --noEmit`
+  4. `npm run build`
+  5. Lighthouse CI against `next start`, asserting SEO ≥ 0.95 and accessibility ≥ 0.95 (`lighthouserc.json`).
+  6. A placeholder guard that fails the build if `CONFIRM`, `[YOUR`, `TODO` or `NEEDS REVIEW` appears in `src/`.
+  7. A raw-HTML check: `curl` the started app and `grep` for "Kevin Tran", the role and an article title, so the AEO requirement can't silently break again.
+  Amplify stays the only deploy path, and CI never deploys.
+- **Scripts.** Add `typecheck` and `ci` scripts to `package.json`, so a run on a laptop matches a run in CI.
+- **Types and structure.**
+  - Type the content in `data.tsx` (no `any`; the current components use `any` widely), and type the JSON-LD with `schema-dts`.
+  - Keep components small and presentational, with all content in data.
+  - Server Components by default; `"use client"` only for the nav menu and the Work tabs.
+- **Accessibility as a gate:** real buttons and links, alt text, visible focus states, and contrast of at least 4.5:1. The Lighthouse step enforces it.
+- **Dependencies.** Remove anything unused. Don't bump versions in this PR, and leave Next 14.1 as it is. Commit `package-lock.json`.
+- **Secrets.** Never commit `.env` or `scripts/secret_env.sh`; `.gitignore` already covers them, so keep it that way.
+- **Merge rule (Kevin sets this in GitHub).** Protect `master`: require the CI check to pass and require a PR before merging.
+
+## Agent tooling
 
 Researched 2026-12-13 against GitHub (repo stats and READMEs). The aim is to verify more reliably while spending fewer tokens.
+
+**Installed 2026-12-13 (user scope):** the `typescript-lsp` and `frontend-design` plugins from claude-plugins-official.
+- `typescript-lsp` adds about 0 tokens to each session, but it needs the `typescript-language-server` binary. A global npm install failed because `/usr/local/lib/node_modules` belongs to root. That's pending Kevin's choice of fix.
+- The project tools below (schema-dts, Lighthouse CI, Playwright) get installed as part of the implementation PR.
 
 | Pick | What it saves | Setup |
 |---|---|---|
@@ -56,7 +94,7 @@ Don't use these:
 
 **Current role:** Kevin confirmed this on 2026-12-13. It's newer than his LinkedIn, which still says Senior Solutions Engineer.
 - **Formal title:** Manager, Solutions Engineering, Americas New Business, at SingleStore. Use this exact wording in the career/experience list.
-- **What the role is:** he heads solutions engineering for the Americas New Business segment. In the hero and bio, describe it this way, for example "leads Solutions Engineering for Americas New Business at SingleStore". Don't write "Head of Solutions Engineering, SingleStore" without the segment, because that would read as company-wide.
+- **What the role is:** he heads solutions engineering for the Americas New Business segment. The hero uses the shorter, more general "Manager, Solutions Engineering · SingleStore" (Kevin's choice, 2026-12-13). Never write "Head of Solutions Engineering, SingleStore", because that would read as company-wide.
 
 **Positioning, in one line:** He leads SingleStore's Americas New Business solutions engineering team and helps enterprise teams turn real-time data and AI into revenue, from executive discovery through to production adoption.
 
@@ -218,9 +256,11 @@ These are what the sources agree on, Google included:
 - **Show dates and authorship.** Every article and talk shows its date, and the page shows when it was last updated.
 - **Don't do any of these.** Keyword stuffing. Extra pages written for search-query variations (Google treats that as scaled content abuse). Invented mentions. Any claim not sourced in this brief.
 
-### Draft copy (Kevin approves the wording in the PR)
+### Draft copy (superseded by the preview, kept for reference)
 
-Use this wording. If something must change for the layout, keep the facts and the answer-first structure.
+**Kevin asked for shorter, more general copy (2026-12-13). Take the wording from the approved preview, not from this section.** This section stays as the fact source behind that wording.
+
+Original guidance: If something must change for the layout, keep the facts and the answer-first structure.
 
 **`<title>`:** Kevin Tran | Solutions Engineering Leader at SingleStore
 
