@@ -57,12 +57,12 @@ Update the site's content (and only the small code changes that content needs) s
        - Where the Draft copy section below conflicts with these rules, the rules win.
      - **Round 4 (2026-12-13): review refinements Kevin approved.** Three reviews informed this round: a portfolio expert, design research on 50 sources, and a YC recruiter. Their reports were scratch files and are not in the repo. The preview is the source of truth; port exactly what it shows.
        - Hero h1 is `Hello, I'm</span> Kevin Tran`. Keep the space after the span so extracted text doesn't read "I'mKevin".
-       - Hero tagline: "I lead Americas new-business solutions engineering, turning real-time data and AI into revenue. Previously a Solutions Architect at AWS."
+       - Hero tagline: superseded. See the "Leadership facts" entry below for the final wording.
        - Stats: **$14M+** "ARR influenced" · **228%** "ACV attainment · President's Club H1 FY26" · **25+** "Enterprise engagements & POCs". The "13 articles" stat is gone; the Writing tab shows them.
-       - About paragraph: "I help enterprises put real-time analytics and AI into production, from executive discovery to proof of concept to adoption. I build with AI every day, from prototypes in Claude Code to agents connected to live data."
+       - About paragraph (Kevin's draft, polished by the recruiter review): "I help enterprises put real-time analytics and AI into production, from executive discovery through proof of concept to adoption. A former AWS Solutions Architect, I build with AI every day, from prototypes in Claude Code to agents connected to live data."
        - Proof cards replace the principle copy, with no customers named:
          - "Proof over slides": "POCs that cut one platform's costs by $2M+ a year."
-         - "Business value first": "Architecture tied to a ~15% revenue lift per rep."
+         - "Business value first": "Helped a SalesTech platform lift user revenue ~15%." Kevin found "per rep" confusing and asked for the industry to be stated (2026-12-13). Name the industry, never the company. The FAQ results answer likewise says "a product analytics platform" ($2M+) and "a SalesTech platform" (~15%). The source fact: a SalesTech platform shipped features faster, and its end users saw about 15% more revenue per rep/campaign.
          - "Teams that scale": "Playbooks, onboarding and an SE certification program."
        - Credentials card: "6 AWS credentials" (non-breaking space), with "Professional, Specialty, Associate and TechU · verified on Credly". TechU is a graduate badge, not a certification.
        - FAQ "What does he write and speak about?" ends "…in published articles, CxO Institute boardrooms in Chicago and Palo Alto, and executive dinners in Seattle and Los Angeles." He hosted the boardrooms; at the dinners he was the featured solution expert.
@@ -90,7 +90,7 @@ Update the site's content (and only the small code changes that content needs) s
        - The closing CTA copy stays.
        - Contact stays mailto-only. Don't show the email as plain text, to avoid scraping.
      - **Leadership facts (Kevin, 2026-12-13):** he leads a team of 8 solutions engineers for Americas New Business, starting December 2026, and is based in Seattle, WA.
-       - Hero tagline: "I lead a team of 8 solutions engineers for Americas new business, turning real-time data and AI into revenue. Previously a Solutions Architect at AWS."
+       - Hero tagline (Kevin's own words, final): "I lead a team of 8 Solutions Engineers for the Americas new business motion, turning real-time data and AI into revenue." It doesn't mention AWS; the About paragraph carries that now.
        - "Teams that scale" card: "A team of 8 SEs, playbooks and a certification program."
        - FAQ "Who is…" says "Seattle-based". FAQ "built as a leader" opens "Since December 2026, Kevin Tran has led a team of 8 solutions engineers for Americas new business."
        - Footer: "© 2026 Kevin Tran · Seattle, WA · Last updated December 2026".
