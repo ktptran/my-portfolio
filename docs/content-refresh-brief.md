@@ -63,6 +63,7 @@ Update the site's content (and only the small code changes that content needs) s
        - Inactive panels hold their first page (up to 6 cards), so they reserve the same space.
        - The pager row is always in the layout. It is hidden with `visibility:hidden` on tabs with 6 items or fewer, never removed.
        - Each panel's grid uses `grid-auto-rows:1fr` so cards in a row share one height.
+       - Each panel also needs `align-self:start`. Without it the panel stretches to the full stacked height, and a lone card (Writing page 3) grows to twice its normal height. Test a last page holding one card.
        - This also keeps every card in the server HTML, which is the AEO requirement below.
      - **Pagination (Kevin, 2026-12-13):** each Work tab shows at most 6 cards, newest first, so all three tabs stay the same height.
        - Below the grid: a "Showing 1–6 of 13" count (`aria-live="polite"`, tabular-nums), then Previous / "Page 1 of 3" / Next buttons. At either end the button that can't move gets `aria-disabled` and a dimmed style.
