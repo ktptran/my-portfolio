@@ -41,8 +41,8 @@ Update the site's content (and only the small code changes that content needs) s
      - Fluid type: h1 `clamp(2.5rem,1.6rem+3.6vw,3.75rem)`; h2 `clamp(1.75rem,1.4rem+1.2vw,2.25rem)`; body 17px/1.65 with paragraphs capped at 65ch.
      - Stats in `tabular-nums` at 40px/700.
      - Work tabs use real `tablist`/`tab`/`tabpanel` roles with `aria-selected` and arrow-key support. Unselected tabs get a `#6B7280` border, which passes 3:1.
-     - **Section sub-descriptions (Kevin, 2026-12-13):** every h2 section gets a one-line sub-description in the same style (17px, `#ADB7BE`). Keep them roughly the same length, one line on desktop. About and FAQ put it directly under the heading. Work puts it **below the tab buttons**: the buttons sit right under the heading and never move, and only the line beneath them changes with the selected tab. There are no other intro or credit lines inside the tabs.
-       - About: "How I work, and the certifications that back it up."
+     - **Section sub-descriptions (Kevin, 2026-12-13):** Work and FAQ each get a one-line sub-description in the same style (17px, `#ADB7BE`). Keep them roughly the same length, one line on desktop. FAQ puts it directly under the heading. Work puts it **below the tab buttons**: the buttons sit right under the heading and never move, and only the line beneath them changes with the selected tab. There are no other intro or credit lines inside the tabs.
+       - About: no subtitle (Kevin, 2026-12-13). The heading explains itself, and the paragraph follows straight away.
        - Work · Writing: "Articles on real-time data and AI for technology leaders."
        - Work · Events: "Public, customer-facing interactions with C-level executives."
        - Work · Projects: "Hands-on builds ranging from data pipelines to computer vision."
