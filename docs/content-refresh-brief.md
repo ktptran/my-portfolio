@@ -55,10 +55,10 @@ Update the site's content (and only the small code changes that content needs) s
        - Project titles: "MySQL RDS data integration"; "Kafka ingest into real-time database pipelines."
        - Allowed exceptions: real article titles, link URLs, and JSON-LD `worksFor` (machine-readable, which helps AEO).
        - Where the Draft copy section below conflicts with these rules, the rules win.
-     - **Card tags (Kevin, 2026-12-13):** every card in every tab has the purple tag line (`#C084FC`, 13px) in the same place: the first line, above the title.
-       - Writing: "Aug 2026 · AdTech".
-       - Events: "Nov 2026 · CxO Institute · Chicago". The date is grey, and the purple part starts after the first dot.
-       - Projects: "AWS CDK · MySQL", which comes before the title and description.
+     - **Card layout (Kevin, 2026-12-13):** every card in every tab uses the same order below the image:
+       1. Title (16px/600, white).
+       2. Sub-description (14px, `#ADB7BE`). Writing: the date ("Aug 2026"). Events: the date ("Nov 2026"). Projects: the one-line description.
+       3. Tags (13px, `#C084FC`). Give the tag line `margin-top:auto` so it sits on the card's bottom edge and lines up across a row. Writing: series ("AdTech"). Events: host and city ("CxO Institute · Chicago"). Projects: stack ("AWS CDK · MySQL").
      - **FAQ and inline links (Kevin, 2026-12-13):**
        - FAQ questions are 18px/600 and answers 17px, the same size as the subheaders.
        - Text links inside a sentence (for example "LinkedIn or email" in the FAQ) must look like links: `#C084FC`, 1px underline offset 3px, weight 500, turning white on hover. Plain-colored links read as body text.
