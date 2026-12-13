@@ -21,7 +21,7 @@ Update the site's content (and only the small code changes that content needs) s
    - **Scrolling:** nav links scroll smoothly to their section instead of jumping. Use `html { scroll-behavior: smooth }`, plus a `scroll-margin-top` the height of the sticky nav, and respect `prefers-reduced-motion`.
    - **Resume:** keep the existing Google Drive link.
    - **ARR:** one combined figure, **$14M+ ARR impacted across AWS and SingleStore**. That's $10M+ at SingleStore (LinkedIn) plus the $4.1M+ the old site showed for his pre-SingleStore work.
-   - **Hero:** the role line reads "Manager, Solutions Engineering · SingleStore". Remove the career-path line, and the career timeline isn't needed.
+   - **Hero:** the role line reads "Manager, Solutions Engineering @ SingleStore". Remove the career-path line, and the career timeline isn't needed.
    - **Work section:** one switcher with three tabs, Writing (default), Speaking and Projects.
      - Build it as a small client component, with `<button aria-pressed>` for the tabs.
      - **Render all three panels in the server HTML and only toggle which one is visible** (the `hidden` attribute or a CSS class). Never mount a panel conditionally, or crawlers will miss the articles, talks and projects.
@@ -48,13 +48,17 @@ Update the site's content (and only the small code changes that content needs) s
        - Work · Projects: "Hands-on builds ranging from data pipelines to computer vision."
        - FAQ: "Quick answers about my background, focus and contact."
      - **No visible image credit line (Kevin, 2026-12-13):** this supersedes the earlier "credit © SingleStore" rule. Each Writing card links back to its original SingleStore article and loads SingleStore's own image from singlestore.com, which credits the source. Still never copy the images into the repo.
-     - **Keep SingleStore mentions minimal (Kevin, 2026-12-13):** in visible copy, name SingleStore only in the hero headline ("Manager, Solutions Engineering · SingleStore").
+     - **Keep SingleStore mentions minimal (Kevin, 2026-12-13):** in visible copy, name SingleStore only in the hero headline ("Manager, Solutions Engineering @ SingleStore").
        - Stat label: "ARR impacted"
        - About: "I lead solutions engineering for new business, helping…"
        - FAQ: "A solutions engineering leader and former AWS Solutions Architect…" and "in published articles and at executive roundtables…"
        - Project titles: "MySQL RDS data integration"; "Kafka ingest into real-time database pipelines."
        - Allowed exceptions: real article titles, link URLs, and JSON-LD `worksFor` (machine-readable, which helps AEO).
        - Where the Draft copy section below conflicts with these rules, the rules win.
+     - **Card tags (Kevin, 2026-12-13):** every card in every tab has the purple tag line (`#C084FC`, 13px) in the same place: the first line, above the title.
+       - Writing: "Aug 2026 · AdTech".
+       - Events: "Nov 2026 · CxO Institute · Chicago". The date is grey, and the purple part starts after the first dot.
+       - Projects: "AWS CDK · MySQL", which comes before the title and description.
      - **FAQ and inline links (Kevin, 2026-12-13):**
        - FAQ questions are 18px/600 and answers 17px, the same size as the subheaders.
        - Text links inside a sentence (for example "LinkedIn or email" in the FAQ) must look like links: `#C084FC`, 1px underline offset 3px, weight 500, turning white on hover. Plain-colored links read as body text.
@@ -142,7 +146,7 @@ Don't use these:
 
 **Current role:** Kevin confirmed this on 2026-12-13. It's newer than his LinkedIn, which still says Senior Solutions Engineer.
 - **Formal title:** Manager, Solutions Engineering, Americas New Business, at SingleStore. Use this exact wording in the career/experience list.
-- **What the role is:** he heads solutions engineering for the Americas New Business segment. The hero uses the shorter, more general "Manager, Solutions Engineering · SingleStore" (Kevin's choice, 2026-12-13). Never write "Head of Solutions Engineering, SingleStore", because that would read as company-wide.
+- **What the role is:** he heads solutions engineering for the Americas New Business segment. The hero uses the shorter, more general "Manager, Solutions Engineering @ SingleStore" (Kevin's choice, 2026-12-13). Never write "Head of Solutions Engineering, SingleStore", because that would read as company-wide.
 
 **Positioning, in one line:** He leads SingleStore's Americas New Business solutions engineering team and helps enterprise teams turn real-time data and AI into revenue, from executive discovery through to production adoption.
 
