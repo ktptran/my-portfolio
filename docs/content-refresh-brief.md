@@ -67,7 +67,7 @@ Kevin asked on 2026-12-13 for CI/CD best practice throughout. Ship these in the 
 Researched 2026-12-13 against GitHub (repo stats and READMEs). The aim is to verify more reliably while spending fewer tokens.
 
 **Installed 2026-12-13 (user scope):** the `typescript-lsp` and `frontend-design` plugins from claude-plugins-official.
-- `typescript-lsp` adds about 0 tokens to each session, but it needs the `typescript-language-server` binary. A global npm install failed because `/usr/local/lib/node_modules` belongs to root. That's pending Kevin's choice of fix.
+- `typescript-lsp` adds about 0 tokens to each session. Its `typescript-language-server` binary (6.1.0) is installed in the user npm prefix `~/.npm-global`, which `~/.zshrc` puts on the PATH. Restart Claude Code to pick it up.
 - The project tools below (schema-dts, Lighthouse CI, Playwright) get installed as part of the implementation PR.
 
 | Pick | What it saves | Setup |
