@@ -59,7 +59,7 @@ Update the site's content (and only the small code changes that content needs) s
        - Hero h1 is `Hello, I'm</span> Kevin Tran`. Keep the space after the span so extracted text doesn't read "I'mKevin".
        - Hero tagline: superseded. See the "Leadership facts" entry below for the final wording.
        - Stats: **$14M+** "ARR influenced" · **228%** "ACV attainment · President's Club H1 FY26" · **25+** "Enterprise engagements & POCs". The "13 articles" stat is gone; the Writing tab shows them.
-       - About paragraph (Kevin's draft, polished by the recruiter review): "I help enterprises put real-time analytics and AI into production, from executive discovery through proof of concept to adoption. I build with AI every day, from prototypes in Claude Code to agents connected to live data." Kevin removed "A former AWS Solutions Architect" from it (2026-12-13).
+       - About paragraph (Kevin's draft, polished by the recruiter review): "I help enterprises put real-time analytics and AI into production, from executive discovery through proof of concept to adoption. I build with AI every day, from prototype ideation to agentic development." Kevin removed "A former AWS Solutions Architect" from it (2026-12-13).
        - Proof cards replace the principle copy, with no customers named:
          - "Proof over slides": "POCs that cut one platform's costs by $2M+ a year."
          - "Business value first": "Helped a SalesTech platform lift user revenue ~15%." Kevin found "per rep" confusing and asked for the industry to be stated (2026-12-13). Name the industry, never the company. The FAQ results answer likewise says "a product analytics platform" ($2M+) and "a SalesTech platform" (~15%). The source fact: a SalesTech platform shipped features faster, and its end users saw about 15% more revenue per rep/campaign.
@@ -144,6 +144,7 @@ Update the site's content (and only the small code changes that content needs) s
            2. "He guided a MarTech platform’s migration off legacy systems that cut its costs by $2M+ a year, helped a SalesTech platform lift its end users’ revenue by about 15%, and architected the real-time attribution pipelines for an AdTech company, which eventually led to its acquisition."
          - Closing CTA: "Let’s talk! Reach out to me about real-time AI, data modernization, or solutions engineering." (more inviting).
          - Projects: removed "Community web platform" because the site (chuathanhthan.org) is no longer available. Four projects remain.
+       - **About AI line (Kevin, 2026-12-13):** "I build with AI every day, from prototype ideation to agentic development." It names no tool (Claude Code was removed). This also settles the open "AI tools wording" item.
        - **Round 8 (Kevin + designer, 2026-12-13). This supersedes every earlier card-order and nav-underline note.**
          - Nav: no current-section underline. Kevin removed it; drop the IntersectionObserver and `aria-current` styling. The pill hover/focus stays.
          - Cards: no "|" separator. Kevin disliked it, and the designer recommended this layout. Order below the image:
