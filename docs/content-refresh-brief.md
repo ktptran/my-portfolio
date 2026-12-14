@@ -144,6 +144,15 @@ Update the site's content (and only the small code changes that content needs) s
            2. "He guided a MarTech platform’s migration off legacy systems that cut its costs by $2M+ a year, helped a SalesTech platform lift its end users’ revenue by about 15%, and architected the real-time attribution pipelines for an AdTech company, which eventually led to its acquisition."
          - Closing CTA: "Let’s talk! Reach out to me about real-time AI, data modernization, or solutions engineering." (more inviting).
          - Projects: removed "Community web platform" because the site (chuathanhthan.org) is no longer available. Four projects remain.
+       - **Round 8 (Kevin + designer, 2026-12-13). This supersedes every earlier card-order and nav-underline note.**
+         - Nav: no current-section underline. Kevin removed it; drop the IntersectionObserver and `aria-current` styling. The pill hover/focus stays.
+         - Cards: no "|" separator. Kevin disliked it, and the designer recommended this layout. Order below the image:
+           1. `.card-tag`: 13px/500 `#C084FC`, normal case.
+           2. `.card-title`: 16px/600, white, `text-wrap:balance`, 2px bottom margin.
+           3. `.card-sub`: 14px/1.5 `#ADB7BE`, `text-wrap:pretty`.
+         - `.card-body` has 16px 18px 18px padding and a 6px gap (mobile: 12px 14px padding, 4px gap). There's no bottom-pinned line, so no dead space.
+         - Each tag's internal " · " is bound to the word before it (`\u00a0· `), so a wrapped tag never starts a line with a dot.
+         - Writing: "AdTech" / title / "Aug 2026". Events: "CxO Institute · Chicago" / title / "Nov 2026". Projects: "AWS CDK · MySQL" / title / description.
        - **Round 7 (2026-12-13): final polish from all three reviewers.** Where any earlier note conflicts with this round, this round and the preview win.
          - Nav (the designer's recommendation, which Kevin asked for):
            - `.navlink` is a full pill: 36px min-height, 0 12px padding, 999px radius.
