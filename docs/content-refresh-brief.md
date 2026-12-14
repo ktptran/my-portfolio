@@ -100,7 +100,7 @@ Update the site's content (and only the small code changes that content needs) s
      - **Round 5 (2026-12-13): re-review fixes.** All three reviewers re-read the page; these fixes went into the preview.
        - Role line: back to "Manager, Solutions Engineering · SingleStore" (Kevin, after the recruiter review).
        - Accuracy:
-         - The $2M+ came from a migration off Postgres, not POCs. Card: "A migration off Postgres that saves one platform $2M+ a year."
+         - The $2M+ came from a migration off Postgres, not POCs. Card: "A migration off legacy systems that saves one platform $2M+ a year."
          - FAQ results: "His work moving a product analytics platform off Postgres cut its costs by $2M+ a year, and he helped a SalesTech platform ship features faster, lifting its users' revenue by about 15%."
        - Proof cards are no longer boxes. Each has a 2px `#9333EA` top rule and no background, so only clickable things look like cards. Gap 24px 32px.
        - Stats: the 228% label is "ACV attainment", with "President's Club H1 FY26" on a second line (13px, `#C084FC`). On phones the stats are rows (number 28px, label beside it).
@@ -130,6 +130,20 @@ Update the site's content (and only the small code changes that content needs) s
          - "What does Kevin Tran speak about?": "Kevin Tran speaks about real-time data infrastructure for AI across different tech verticals. He’s spoken at executive boardrooms and dinners, and written the published articles listed above." Use no vertical list and no cities.
          - Results answer, framed as a technical advisor on the product without naming SingleStore: "As a technical advisor on real-time data platforms, Kevin Tran has influenced $14M+ in ARR and reached 228% ACV attainment, earning President’s Club in H1 FY26. He guided a product analytics platform’s migration off Postgres that cuts its costs by $2M+ a year, helped a SalesTech platform ship features faster and lift its users’ revenue by about 15%, and architected the real-time attribution pipelines that helped an AdTech company get acquired."
        - Who-is answer ends "…who helps enterprises adopt real-time solutions for analytics and AI." The results answer is two paragraphs: the first ends at "…President’s Club in H1 FY26.", and the second starts "He guided…" (12px gap). Mirror both paragraphs as one text in FAQPage JSON-LD.
+       - **Round 6 (Kevin, 2026-12-13):**
+         - Hover states on everything clickable:
+           - Nav links (`.navlink`): white text on a `#1E1E22` pill, 6px 10px padding.
+           - Nav Contact: `#2A1F3D` fill with a lighter border.
+           - Primary gradient buttons: `brightness(1.15)` and a 1px lift. Reduced motion drops the lift.
+           - Secondary buttons: `#1E1E22` fill with a `#C084FC` border.
+           - Unselected tabs and enabled pager buttons: a `#C084FC` border.
+         - Card tags use a grey "|" separator instead of parentheses: "Aug 2026 | AdTech". Bind the "|" to the end of the description with `&nbsp;` so a wrapped tag never starts a line with "|".
+         - Serial (Oxford) commas everywhere in visible copy: "background, results, and focus"; "AdTech, SalesTech, and MarTech"; "Professional, Specialty, Associate, and TechU".
+         - FAQ results answer, two paragraphs:
+           1. "As a technical advisor, Kevin Tran has influenced $14M+ in ARR and reached 228% ACV attainment." President's Club is dropped here because it felt out of place; it stays in the stats.
+           2. "He guided a MarTech platform’s migration off legacy systems that cut its costs by $2M+ a year, helped a SalesTech platform lift its end users’ revenue by about 15%, and architected the real-time attribution pipelines for an AdTech company, which eventually led to its acquisition."
+         - Closing CTA: "Let’s talk! Reach out to me about real-time AI, data modernization, or solutions engineering." (more inviting).
+         - Projects: removed "Community web platform" because the site (chuathanhthan.org) is no longer available. Four projects remain.
        - Section spacing: 80px between sections on desktop (was 96) and 56px on mobile (was 64). The CTA margin matches.
        - Kevin's copy decisions after the re-review:
          - The leadership FAQ drops the start date: "Kevin Tran leads a team of 8 solutions engineers for Americas new business. Before that he launched…". The December 2026 date stays in the career table and the JSON-LD only.
@@ -252,7 +266,7 @@ Education: B.S. Computational & Applied Mathematics, University of Washington (2
 
 - 228% ACV attainment and President's Club H1 FY26
 - **A SalesTech platform:** about a 15% average revenue lift per rep/campaign, enabled by faster product innovation
-- **A product analytics platform:** $2M+ in annual cost savings by migrating off Postgres
+- **A MarTech platform:** $2M+ in annual cost savings by migrating off legacy systems. Kevin corrected this on 2026-12-13; LinkedIn's wording was "product analytics platform … off Postgres". Use his version.
 - **An AdTech company:** built the real-time, high-volume pipelines behind its performance-ad attribution and helped it get acquired. Kevin approved the "helped a company get acquired" framing. Don't name the company or the acquirer, and leave out any deal size.
 - Built repeatable enterprise adoption playbooks that shorten time-to-value
 
