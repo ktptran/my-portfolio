@@ -146,6 +146,16 @@ Update the site's content (and only the small code changes that content needs) s
          - Projects: removed "Community web platform" because the site (chuathanhthan.org) is no longer available. Four projects remain.
        - **About AI line (Kevin, 2026-12-13):** "I build with AI every day, from prototype ideation to agentic development." It names no tool (Claude Code was removed). This also settles the open "AI tools wording" item.
        - **Footer and CTA (Kevin, 2026-12-13):** Remove the "Author page" footer link; the footer links are now LinkedIn · GitHub · Resume. The JSON-LD `sameAs` still lists the author page, since it is not visible. Keep the CTA text "Let’s talk! Reach out to me about real-time AI, data modernization, or solutions engineering." on one line on desktop (`white-space:nowrap` at ≥900px, `flex:1 1 auto`); it may wrap on mobile.
+       - **Founder and AEO reviews (Kevin approved, 2026-12-13):**
+         - Proof card 2 ("Business value first") body becomes "Architected the real-time pipelines behind an AdTech company’s acquisition." The ~15% SalesTech result stays in the FAQ only.
+         - Writing subheader becomes "Why AI in production fails on stale data, and how to fix it."
+         - Speaking FAQ ends "…and written 13 published articles on the topic." Keep the count in sync with `data.tsx`, or generate it from the article count.
+         - SingleStore may appear in the `<title>`, meta, OG and Twitter title and description (metadata, not visible copy). Title: "Kevin Tran | Manager, Solutions Engineering at SingleStore". Description: "Kevin Tran is Manager, Solutions Engineering at SingleStore, based in Seattle. He leads a team of 8 solutions engineers for Americas new business, turning real-time data and AI into revenue." Use the same strings in all of them.
+         - **The AEO build spec is `docs/aeo-review.md`**, and it supersedes the older AEO section below where they differ. Follow it for: the final JSON-LD `@graph` (no `alternateName` "Kevin T. Tran", no SingleStore in `knowsAbout`, no email, 6 `hasCredential` entries with TechU as a badge); the robots meta with snippet settings on both tags; the robots.txt list, plus Applebot, Applebot-Extended and Perplexity-User; the www canonical with `metadataBase`; and one LinkedIn URL form, `https://www.linkedin.com/in/ktptran/`. Skip llms.txt.
+         - Headshot: publish the new photo under a new filename, `public/images/kevin-tran-2026.jpg`, rather than overwriting `kevin-tran.jpeg`. Use it as the OG image (alt "Kevin Tran") until a 1200×630 card exists. Set `og:locale` to `en_US`.
+         - Use one content-date constant in `data.tsx` for the footer "Last updated", JSON-LD `dateModified` and the sitemap `lastModified`. Wrap card dates in `<time>`.
+         - Render all 13 articles, 4 events and 4 projects on the server; pagination only hides cards. The CI raw-HTML check must grep for the oldest article, "MySQL RDS Data Integration Into SingleStore".
+         - Google FAQ rich results ended in May 2026. Keep the FAQPage markup anyway, for answer engines.
        - **Round 8 (Kevin + designer, 2026-12-13). This supersedes every earlier card-order and nav-underline note.**
          - Nav: no current-section underline. Kevin removed it; drop the IntersectionObserver and `aria-current` styling. The pill hover/focus stays.
          - Cards: no "|" separator. Kevin disliked it, and the designer recommended this layout. Order below the image:
@@ -528,6 +538,8 @@ Already decided (2026-12-13): the title is *Manager, Solutions Engineering, Amer
 - [ ] **Metrics**: which 3 or 4 headline numbers to show.
 - [ ] **New resume PDF** link.
 - [ ] **OG/preview image** for link sharing. It also gives AI answers an image of Kevin to show.
+- [ ] **Amplify redirect (Kevin):** in the Amplify console, change the ktptran.xyz → www redirect from 302 to 301.
+- [ ] **$14M+ subline (Kevin):** $4.1M of it predates SingleStore and includes ktptran LLC work. Is "AWS · SingleStore" accurate enough?
 - [x] **Headshot**: is `kevin-tran.jpeg` still current? Replaced (Kevin, 2026-12-13): use `~/Documents/kevin-updated-photo.jpeg` (400×400 JPEG, 28 KB). Copy it over `public/images/kevin-tran.jpeg` when porting. Ideally use a 600px+ source for sharp retina display at 280px.
 - [ ] Any webinar recordings or talk links to add to Speaking.
 
