@@ -11,6 +11,7 @@ import {
 	site,
 	stats,
 } from "../data/data";
+import { newTab } from "./external";
 import WorkTabs from "./WorkTabs";
 
 const mailto = `mailto:${site.email}`;
@@ -43,10 +44,10 @@ export function Hero() {
 				<p className="role">{hero.role}</p>
 				<p className="tagline">{hero.tagline}</p>
 				<div className="hero-actions">
-					<a className="btn btn-primary" href={site.linkedin}>
+					<a className="btn btn-primary" href={site.linkedin} {...newTab}>
 						Connect on LinkedIn
 					</a>
-					<a className="btn btn-secondary" href={site.resume}>
+					<a className="btn btn-secondary" href={site.resume} {...newTab}>
 						Resume
 					</a>
 				</div>
@@ -98,7 +99,7 @@ export function About() {
 				</div>
 				<div className="badges">
 					{credentials.map((c) => (
-						<a key={c.href} className="badge" href={c.href} title={c.name}>
+						<a key={c.href} className="badge" href={c.href} title={c.name} {...newTab}>
 							<Image src={c.image} alt={c.name} width={64} height={64} />
 						</a>
 					))}
@@ -163,7 +164,7 @@ export function SiteFooter() {
 			</span>
 			<span className="footer-links">
 				{footerLinks.map((l) => (
-					<a key={l.label} className="footer-link" href={l.href}>
+					<a key={l.label} className="footer-link" href={l.href} {...newTab}>
 						{l.label}
 					</a>
 				))}

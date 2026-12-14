@@ -540,7 +540,7 @@ Already decided (2026-12-13): the title is *Manager, Solutions Engineering, Amer
 - [ ] **New resume PDF** link.
 - [ ] **OG/preview image** for link sharing. It also gives AI answers an image of Kevin to show.
 - [ ] **Amplify redirect (Kevin):** in the Amplify console, change the ktptran.xyz → www redirect from 302 to 301.
-- [ ] **$14M+ subline (Kevin):** $4.1M of it predates SingleStore and includes ktptran LLC work. Is "AWS · SingleStore" accurate enough?
+- [x] **$14M+ subline (Kevin):** $4.1M of it predates SingleStore and includes ktptran LLC work. Is "AWS · SingleStore" accurate enough? Yes: Kevin confirmed it is accurate (2026-12-13).
 - [x] **Headshot**: is `kevin-tran.jpeg` still current? Replaced (Kevin, 2026-12-13): use `~/Documents/kevin-updated-photo.jpeg` (400×400 JPEG, 28 KB). Copy it over `public/images/kevin-tran.jpeg` when porting. Ideally use a 600px+ source for sharp retina display at 280px.
 - [ ] Any webinar recordings or talk links to add to Speaking.
 

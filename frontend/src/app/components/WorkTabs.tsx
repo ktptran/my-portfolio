@@ -8,6 +8,7 @@ import {
 	talks,
 	work,
 } from "../data/data";
+import { newTab } from "./external";
 
 type TabId = keyof typeof work.tabs;
 
@@ -162,7 +163,7 @@ export default function WorkTabs() {
 										aria-hidden={!shownPage}
 									>
 										{pageItems.map((item) => (
-											<a key={item.key} className="card" href={item.href}>
+											<a key={item.key} className="card" href={item.href} {...newTab}>
 												{/* eslint-disable-next-line @next/next/no-img-element -- linked from the owner's server, never copied */}
 												<img
 													className="card-img"
