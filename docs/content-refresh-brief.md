@@ -28,16 +28,16 @@ Update the site's content (and only the small code changes that content needs) s
    **Round 3 (2026-12-13):**
    - **Palette:** the original palette is back. The display text uses a purple-to-pink gradient (`#C084FC` → `#DB2777`) on a "Hello, I'm" line above "Kevin Tran", and the `h1` contains both. Borders are `#33353F` and cards are `#181818`.
    - **Button gradient:** keep the same hues, darkened so white text passes 4.5:1: `#2563EB → #9333EA → #DB2777`. The old `#3B82F6 → #A855F7 → #EC4899` stops fail contrast (3.5–4.0:1).
-   - **Certifications** sit in a card at the end of About: "6× AWS Certified" on the left, and six 64px badges on the right, each linking to its Credly page. Order them by level: Professional, the Specialties, the Associates, then TechU. Badges get a 150ms lift on hover and a visible focus ring. On mobile they wrap under the text.
+   - **Certifications** sit in a card at the end of About: "6 AWS credentials" (Round 4) on the left, and six 64px badges on the right, each linking to its Credly page. Order them by level: Professional, the Specialties, the Associates, then TechU. Badges get a 150ms lift on hover and a visible focus ring. On mobile they wrap under the text.
    - **Work cards are image cards** at about a 1.9:1 image ratio, in an `auto-fill, minmax(300px,1fr)` grid. Kevin asked for images, which overrides the research's suggestion to keep plain rows. Image sources:
      - *Articles:* SingleStore's own `card_image` URLs from the JSON (linked, never copied).
      - *Talks:* the images on the LinkedIn posts, linked from LinkedIn's servers and never copied:
        - Chicago: **do not use the LinkedIn boardroom photo.** It shows an attendee, and Kevin has no rights to use that person's image (Kevin, 2026-12-13). Use CxO Institute's Chicago skyline image instead: `https://2r59nztcpugajogp.public.blob.vercel-storage.com/migrated/Chicago1-9eywegIDUXrTDapkC3RneSINaSR2dN.png`. Credit it to © CxO Institute.
        - Palo Alto (speaker card): `https://media.licdn.com/dms/image/v2/D4D22AQEZI96dxnd8cw/feedshare-shrink_1280/B4DaDpQM67JEAQ-/0/1790619734198?e=2147483647&v=beta&t=uOX3iluzI8YCvWld1aVWKfFtE9bn2HtzeRH2JUBZ9rw`
        - If a URL breaks, fall back to a text-only card. Add `media.licdn.com`, `www.commonsense.events` and `2r59nztcpugajogp.public.blob.vercel-storage.com` to `remotePatterns` if `next/image` needs it.
-     - *Projects:* the existing `public/images/projects/*` files, plus the MySQL RDS project, which uses its article's SingleStore card image. The five projects are: MySQL RDS → SingleStore, Kafka on EC2 with Terraform, AI inventory detection, Community web platform, and Appointment scheduling study.
+     - *Projects:* the existing `public/images/projects/*` files, plus the MySQL RDS project, which uses its article's SingleStore card image. Superseded: four projects now (Round 6 removed Community web platform). The original five were: MySQL RDS → SingleStore, Kafka on EC2 with Terraform, AI inventory detection, Community web platform, and Appointment scheduling study.
    - **Design system** (from 20 design sources: NN/g, Smashing, web.dev, W3C, Material, Refactoring UI):
-     - Spacing scale 8/16/24/32/48/64/96: sections 96px apart (64px on mobile), cards padded 24px.
+     - Spacing scale 8/16/24/32/48/64/96: sections 80px apart (56px on mobile; Round 5 and later), cards padded 24px.
      - Fluid type: h1 `clamp(2.5rem,1.6rem+3.6vw,3.75rem)`; h2 `clamp(1.75rem,1.4rem+1.2vw,2.25rem)`; body 17px/1.65 with paragraphs capped at 65ch.
      - Stats in `tabular-nums` at 40px/700.
      - Work tabs use real `tablist`/`tab`/`tabpanel` roles with `aria-selected` and arrow-key support. Unselected tabs get a `#6B7280` border, which passes 3:1.
@@ -100,14 +100,14 @@ Update the site's content (and only the small code changes that content needs) s
      - **Round 5 (2026-12-13): re-review fixes.** All three reviewers re-read the page; these fixes went into the preview.
        - Role line: back to "Manager, Solutions Engineering · SingleStore" (Kevin, after the recruiter review).
        - Accuracy:
-         - The $2M+ came from a migration off Postgres, not POCs. Card: "A migration off legacy systems that saves one platform $2M+ a year."
-         - FAQ results: "His work moving a product analytics platform off Postgres cut its costs by $2M+ a year, and he helped a SalesTech platform ship features faster, lifting its users' revenue by about 15%."
+         - The $2M+ came from a migration (Kevin later specified: off legacy systems, at a MarTech platform), not POCs. Card: "A migration off legacy systems that saves one platform $2M+ a year."
+         - FAQ results (superseded by Round 6): "His work moving a product analytics platform off Postgres cut its costs by $2M+ a year, and he helped a SalesTech platform ship features faster, lifting its users' revenue by about 15%."
        - Proof cards are no longer boxes. Each has a 2px `#9333EA` top rule and no background, so only clickable things look like cards. Gap 24px 32px.
        - Stats: the 228% label is "ACV attainment", with "President's Club H1 FY26" on a second line (13px, `#C084FC`). On phones the stats are rows (number 28px, label beside it).
        - FAQ: CSS columns (`columns:2 420px; column-gap:48px`, items `break-inside:avoid`) instead of a grid, so there are no gaps.
        - Mobile (≤640px):
          - The headshot moves above the name at 112px.
-         - Sections are 64px apart.
+         - Sections are 56px apart (later tightened from 64px).
          - Card thumbnails keep 1.9:1 at 120px wide, so image text isn't sliced.
          - At ≤360px the nav tightens further.
        - Images:
@@ -128,7 +128,7 @@ Update the site's content (and only the small code changes that content needs) s
          - "GTMTech" is one word everywhere.
          - Leader answer: "Kevin Tran leads a team of 8 solutions engineers for SingleStore’s Americas new business. Before that he led a GTMTech pod…". Naming SingleStore here is Kevin's choice.
          - "What does Kevin Tran speak about?": "Kevin Tran speaks about real-time data infrastructure for AI across different tech verticals. He’s spoken at executive boardrooms and dinners, and written the published articles listed above." Use no vertical list and no cities.
-         - Results answer, framed as a technical advisor on the product without naming SingleStore: "As a technical advisor on real-time data platforms, Kevin Tran has influenced $14M+ in ARR and reached 228% ACV attainment, earning President’s Club in H1 FY26. He guided a product analytics platform’s migration off Postgres that cuts its costs by $2M+ a year, helped a SalesTech platform ship features faster and lift its users’ revenue by about 15%, and architected the real-time attribution pipelines that helped an AdTech company get acquired."
+         - Results answer (superseded by Round 6), framed as a technical advisor on the product without naming SingleStore: "As a technical advisor on real-time data platforms, Kevin Tran has influenced $14M+ in ARR and reached 228% ACV attainment, earning President’s Club in H1 FY26. He guided a product analytics platform’s migration off Postgres that cuts its costs by $2M+ a year, helped a SalesTech platform ship features faster and lift its users’ revenue by about 15%, and architected the real-time attribution pipelines that helped an AdTech company get acquired."
        - Who-is answer ends "…who helps enterprises adopt real-time solutions for analytics and AI." The results answer is two paragraphs: the first ends at "…President’s Club in H1 FY26.", and the second starts "He guided…" (12px gap). Mirror both paragraphs as one text in FAQPage JSON-LD.
        - **Round 6 (Kevin, 2026-12-13):**
          - Hover states on everything clickable:
@@ -144,6 +144,28 @@ Update the site's content (and only the small code changes that content needs) s
            2. "He guided a MarTech platform’s migration off legacy systems that cut its costs by $2M+ a year, helped a SalesTech platform lift its end users’ revenue by about 15%, and architected the real-time attribution pipelines for an AdTech company, which eventually led to its acquisition."
          - Closing CTA: "Let’s talk! Reach out to me about real-time AI, data modernization, or solutions engineering." (more inviting).
          - Projects: removed "Community web platform" because the site (chuathanhthan.org) is no longer available. Four projects remain.
+       - **Round 7 (2026-12-13): final polish from all three reviewers.** Where any earlier note conflicts with this round, this round and the preview win.
+         - Nav (the designer's recommendation, which Kevin asked for):
+           - `.navlink` is a full pill: 36px min-height, 0 12px padding, 999px radius.
+           - Hover and `:focus-visible` both show a `#1E1E22` fill and white text. Focus also gets a 2px `#C084FC` outline.
+           - The current section shows a static 2px `#C084FC` underline (`aria-current="location"`), set by one IntersectionObserver on #about/#work/#faq with `rootMargin: -88px 0px -60% 0px`.
+           - Don't use an animated underline or a bare colour shift.
+           - Nav Contact hover/focus: `#2A1F3D` fill with a `#C084FC` border.
+         - Buttons change colour, never position: primary `brightness(1.12)` with no lift. Unselected tabs get a `#1E1E22` hover fill like the pager. Reduced motion removes the transitions.
+         - Mobile nav stays one row at 375px: gap 4px and link padding 0 8px (≤360px: gap 2px, padding 0 6px).
+         - Card meta: `{{desc}}&nbsp;<span aria-hidden>|</span>&nbsp;<span purple>{{tag}}</span>`. The "|" is glued to the words on both sides, so it never starts or ends a line alone. The tag itself may wrap; a `nowrap` tag overflowed the 375px cards.
+         - `text-wrap: pretty` on p, proof-card and stat text; `text-wrap: balance` on h1, h3 and the role line. These prevent orphans such as "~15%." and "SingleStore".
+         - Text extraction: there's a real space between adjacent spans (stat label and subline, card title and meta), so crawlers don't read "ARR influencedAWS".
+         - Serial commas in Events titles: "data, analytics, and AI"; "frame, ad, and interaction". Article titles use curly apostrophes (Platform’s, Wasn’t).
+         - FAQ: the last items' 28px margin is cancelled (`.faq-cols{margin-bottom:-28px}`), so the gap to the CTA is 80px.
+         - Footer: 14px on both sides, `align-items:center`, and grey "·" separators between "© 2026 Kevin Tran · Seattle, WA · Last updated December 2026".
+         - Mobile CTA padding is 24px. The disabled pager text is `#71717A`, for contrast.
+         - Kevin-confirmed facts the reviewers questioned; keep them as they are:
+           - the 100% CSAT applies to the 25+ enterprise engagements
+           - "GTMTech" is one word
+           - SingleStore appears in the ARR subline and the leader FAQ
+           - "…which eventually led to its acquisition" is Kevin's wording
+           - "Solutions Engineers" is capitalized in the hero (Kevin's wording)
        - Section spacing: 80px between sections on desktop (was 96) and 56px on mobile (was 64). The CTA margin matches.
        - Kevin's copy decisions after the re-review:
          - The leadership FAQ drops the start date: "Kevin Tran leads a team of 8 solutions engineers for Americas new business. Before that he launched…". The December 2026 date stays in the career table and the JSON-LD only.
@@ -153,7 +175,7 @@ Update the site's content (and only the small code changes that content needs) s
      - **Card layout (Kevin, 2026-12-13, revised):** to cut dead space, every card below the image is:
        1. Title (16px/600, white).
        2. 10px gap.
-       3. One line of description (14px, `#ADB7BE`) with the tags inline in parentheses, in purple (`#C084FC`, `white-space:nowrap`).
+       3. One line of description (14px, `#ADB7BE`) with the tags inline after a grey "|" separator (Round 6/7; parentheses are superseded), in purple (`#C084FC`).
        - Writing: "Aug 2026 (AdTech)". Events: "Nov 2026 (CxO Institute · Chicago)". Projects: "CDK-deployed pipeline from Amazon RDS MySQL. (AWS CDK · MySQL)".
        - There is no separate bottom tag line and no `margin-top:auto`.
      - **FAQ and inline links (Kevin, 2026-12-13):**
