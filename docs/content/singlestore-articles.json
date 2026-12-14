@@ -1,0 +1,318 @@
+{
+  "source": "https://www.singlestore.com/blog/author/kevin-tran/",
+  "collected": "2026-12-13",
+  "method": "Scanned all 40 pages (794 posts) of singlestore.com/blog for rows credited to Kevin Tran; 13 found, matching the author page. Each article confirmed via its article:author meta tag.",
+  "articles": [
+    {
+      "slug": "fresh-context-ad-models",
+      "title": "Feeding fresh context to the models that spend the money",
+      "url": "https://www.singlestore.com/blog/fresh-context-ad-models/",
+      "published": "2026-08-17",
+      "read_time": "7 minutes",
+      "series": "adtech",
+      "category": "Engineering",
+      "summary": "A model's serving-time quality is bounded by the freshness of what it reads. Why offline metrics hide the gap, what staleness costs at auction scale, and what agents change.",
+      "card_image": "https://www.singlestore.com/assets/img/3000b28b68a6d137d1fbfd23f5737b9b8a4059c2-1200x630.webp",
+      "figures": [
+        {
+          "source": "https://www.singlestore.com/assets/img/0b933ff02c3e231236b853b3793a3655b769f317-760x400.png",
+          "alt": "Feeding fresh context to the models that spend the money"
+        },
+        {
+          "source": "https://www.singlestore.com/assets/img/e75fea345b270fd8544ffb5688258e0fdea3fc7d-1280x768.png",
+          "alt": "Figure: Why ad models need fresh context at decision time"
+        }
+      ],
+      "cited_sources": [
+        "https://arxiv.org/abs/2005.11401"
+      ]
+    },
+    {
+      "slug": "graph-vs-distributed-identity",
+      "title": "Graph database or distributed SQL for identity resolution?",
+      "url": "https://www.singlestore.com/blog/graph-vs-distributed-identity/",
+      "published": "2026-08-14",
+      "read_time": "5 minutes",
+      "series": "adtech",
+      "category": "Engineering",
+      "summary": "When a household graph outgrows the nightly window, the real question is graph database vs distributed SQL. Whole-graph rebuilds, sharding by household, and what each gets you.",
+      "card_image": "https://www.singlestore.com/assets/img/bfdfdaa00c2247a7a18cd369a054db4233c860fb-1200x630.webp",
+      "figures": [
+        {
+          "source": "https://www.singlestore.com/assets/img/125b7e3013df166fc991e44c66961064f395c445-760x400.webp",
+          "alt": "Graph database or distributed SQL for identity resolution?"
+        },
+        {
+          "source": "https://www.singlestore.com/assets/img/d272c7679e6d35ab525944e8538e5952dff6f344-1280x768.png",
+          "alt": "Figure: Reframing the Rebuild: A Partitioning Challenge"
+        }
+      ],
+      "cited_sources": []
+    },
+    {
+      "slug": "advertiser-dashboard-concurrency",
+      "title": "Serving advertiser dashboards to thousands of partners at once",
+      "url": "https://www.singlestore.com/blog/advertiser-dashboard-concurrency/",
+      "published": "2026-08-14",
+      "read_time": "5 minutes",
+      "series": "adtech",
+      "category": "Engineering",
+      "summary": "Customer-facing analytics inverts every assumption a warehouse is built on. What Monday morning does to the queue, why caching backfires, and where the margin goes.",
+      "card_image": "https://www.singlestore.com/assets/img/10fa2711fc1546e542dc6dd1b095eac387b87358-1200x630.webp",
+      "figures": [
+        {
+          "source": "https://www.singlestore.com/assets/img/b33ac5df3916bb1d1141a860b59652fa5d69d640-760x400.webp",
+          "alt": "Serving advertiser dashboards to thousands of partners at once"
+        },
+        {
+          "source": "https://www.singlestore.com/assets/img/4b4848e37b850a6c5646b329e4ac64a20de270c2-1280x768.png",
+          "alt": "Figure: The Monday morning concurrency spike"
+        }
+      ],
+      "cited_sources": []
+    },
+    {
+      "slug": "identity-resolution-without-nightly-batch",
+      "title": "Resolving identity across a billion devices without a nightly batch",
+      "url": "https://www.singlestore.com/blog/identity-resolution-without-nightly-batch/",
+      "published": "2026-08-03",
+      "read_time": "6 minutes",
+      "series": "adtech",
+      "category": "Engineering",
+      "summary": "Nightly identity graph rebuilds quietly break attribution, frequency capping and consent propagation. What goes wrong between rebuilds, and what continuous resolution changes.",
+      "card_image": "https://www.singlestore.com/assets/img/d122b56f82053d2835205604d61380e64a8c3fbd-1200x630.webp",
+      "figures": [
+        {
+          "source": "https://www.singlestore.com/assets/img/f512074de51591eec2d74564305c5ca32c377fac-760x400.webp",
+          "alt": "Resolving identity across a billion devices without a nightly batch"
+        },
+        {
+          "source": "https://www.singlestore.com/assets/img/b78317a28972445ce6eb723a32559cd0fa3e60bd-1280x768.png",
+          "alt": "Figure: The Impact of Inter-Rebuild Latency"
+        }
+      ],
+      "cited_sources": [
+        "https://gdpr-info.org/art-17-gdpr/",
+        "https://gdpr-info.org/art-21-gdpr/",
+        "https://gdpr-info.org/art-7-gdpr/"
+      ]
+    },
+    {
+      "slug": "ad-data-freshness",
+      "title": "How fresh is ad data by the time anyone can query it?",
+      "url": "https://www.singlestore.com/blog/ad-data-freshness/",
+      "published": "2026-07-20",
+      "read_time": "5 minutes",
+      "series": "adtech",
+      "category": "Engineering",
+      "summary": "Events reach Kafka in milliseconds and dashboards minutes later. Where the time goes at p95, what breaks while data is in transit, and what real-time ingestion actually requires.",
+      "card_image": "https://www.singlestore.com/assets/img/23072391197554b20fcbd294f3214693a4aa0c57-2400x1260.webp",
+      "figures": [
+        {
+          "source": "https://www.singlestore.com/assets/img/a165863c2b0933bd56598c63f4797d07e0af8e31-1520x800.webp",
+          "alt": "How fresh is ad data by the time anyone can query it?"
+        },
+        {
+          "source": "https://www.singlestore.com/assets/img/7577516a99bc717f07167807ad13ecf8608def97-1280x768.png",
+          "alt": "Figure: How fresh is ad data by the time anyone can query it?"
+        }
+      ],
+      "cited_sources": [
+        "https://kafka.apache.org/documentation/"
+      ]
+    },
+    {
+      "slug": "adtech-serving-layer-sprawl",
+      "title": "Why ad platforms end up running six databases to answer one question",
+      "url": "https://www.singlestore.com/blog/adtech-serving-layer-sprawl/",
+      "published": "2026-07-09",
+      "read_time": "11 minutes",
+      "series": "adtech",
+      "category": "Engineering",
+      "summary": "Ad platforms split batch OLAP and real-time serving across a warehouse, a lakehouse and a row of point stores. Why the sprawl forms, what it costs, and what it stands in for.",
+      "card_image": "https://www.singlestore.com/assets/img/e894484eabdf5c69358c047aaf5a0b1bc50bb423-2400x1260.webp",
+      "figures": [
+        {
+          "source": "https://www.singlestore.com/assets/img/e318ca61aa3e83d080c43a81016c53a17b2fdb97-1520x800.webp",
+          "alt": "Why ad platforms end up running six databases to answer one question"
+        },
+        {
+          "source": "https://www.singlestore.com/assets/img/8709f973028d0e1182eb9b5f726792c160d0134c-1280x930.png",
+          "alt": "Figure: Why ad platforms run six databases to answer one question"
+        },
+        {
+          "source": "https://www.singlestore.com/assets/img/7ba1b4d516fd5230b8f7da7af5514fd343d070c7-1280x768.png",
+          "alt": "Figure: Why ad platforms run six databases to answer one question"
+        }
+      ],
+      "cited_sources": [
+        "https://www.gartner.com/en/information-technology/glossary/htap-hybrid-transaction-analytical-processing",
+        "https://www.oreilly.com/radar/questioning-the-lambda-architecture/"
+      ]
+    },
+    {
+      "slug": "edtech-data-security-student-privacy-rbac-ferpa-compliance",
+      "title": "Why Real-Time EdTech Needs Security Built In, Not Bolted On",
+      "url": "https://www.singlestore.com/blog/edtech-data-security-student-privacy-rbac-ferpa-compliance/",
+      "published": "2026-05-28",
+      "read_time": "11 minutes",
+      "series": "edtech",
+      "category": "Engineering",
+      "summary": "82% of K-12 schools faced a cyber incident in 2024. Here's why EdTech platforms need security in their data architecture from day one - not added as an afterthought.",
+      "card_image": "https://www.singlestore.com/assets/img/2765400a4d09dfdbcdeb839586e1d6551a04157c-2400x1260.webp",
+      "figures": [
+        {
+          "source": "https://www.singlestore.com/assets/img/d811894e8bfa5cc7d18b7e83b90093d0aaf0a7c2-1520x800.webp",
+          "alt": "Why Real-Time EdTech Needs Security Built In, Not Bolted On"
+        }
+      ],
+      "cited_sources": [
+        "https://www.comparitech.com/news/education-ransomware-roundup-2025-stats-on-attacks-ransoms-and-data-breaches/",
+        "https://www.rand.org/pubs/research_reports/RRA3930-6.html"
+      ]
+    },
+    {
+      "slug": "4-ai-use-cases-exposing-your-learning-platform-s-data-gap",
+      "title": "4 AI Use Cases Exposing Your Learning Platform's Data Gap",
+      "url": "https://www.singlestore.com/blog/4-ai-use-cases-exposing-your-learning-platform-s-data-gap/",
+      "published": "2026-05-21",
+      "read_time": "11 minutes",
+      "series": "edtech",
+      "category": "Engineering",
+      "summary": "Most EdTech platforms are running real-time AI on batch-era infrastructure. Here are four use cases where that gap costs you students, outcomes, and retention.",
+      "card_image": "https://www.singlestore.com/assets/img/b2328e382fdca2be79c3b9ed3c49ec2df0b570a1-2400x1260.webp",
+      "figures": [
+        {
+          "source": "https://www.singlestore.com/assets/img/e81c2b1d6a3618137f3759f438f3825db0e55f0b-1520x800.webp",
+          "alt": "4 AI Use Cases Exposing Your Learning Platform's Data Gap"
+        }
+      ],
+      "cited_sources": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC11544060/",
+        "https://www.jstor.org/stable/1175554",
+        "https://www.mckinsey.com/industries/education/our-insights/using-machine-learning-to-improve-student-success-in-higher-education",
+        "https://www.youtube.com/watch?v=reQ8QuSg514"
+      ]
+    },
+    {
+      "slug": "edtech-real-time-adaptive-learning-vs-batch",
+      "title": "Going Digital Wasn't Enough: The Feedback Loop Most EdTech Platforms Never Fixed",
+      "url": "https://www.singlestore.com/blog/edtech-real-time-adaptive-learning-vs-batch/",
+      "published": "2026-04-20",
+      "read_time": "9 minutes",
+      "series": "edtech",
+      "category": "Engineering",
+      "summary": "Most EdTech platforms went digital but kept running on batch-era feedback loops. Here's why the gap between digital and real-time is where student outcomes are actually won or lost.",
+      "card_image": "https://www.singlestore.com/assets/img/86ed5597e48ab8d9e20f316fa74f1d3fa385c0aa-2400x1260.webp",
+      "figures": [
+        {
+          "source": "https://www.singlestore.com/assets/img/8ef630f7be76145a914bac098ac8a7b4dcf57483-1520x800.webp",
+          "alt": "Going Digital Wasn't Enough: The Feedback Loop Most EdTech Platforms Never Fixed"
+        }
+      ],
+      "cited_sources": [
+        "https://www.rand.org/pubs/research_reports/RR1365.html"
+      ]
+    },
+    {
+      "slug": "why-real-time-analytics-is-the-next-battleground-for-revenue-operations-platforms",
+      "title": "Why Real-Time Analytics Is the Next Battleground for Revenue Operations Platforms",
+      "url": "https://www.singlestore.com/blog/why-real-time-analytics-is-the-next-battleground-for-revenue-operations-platforms/",
+      "published": "2026-04-07",
+      "read_time": "9 minutes",
+      "series": "salestech-revops",
+      "category": "Product",
+      "summary": "Batch data causes decision latency. Discover why real-time revenue operations analytics is critical for RevOps platforms to build trust, eliminate friction, and achieve predictable revenue.",
+      "card_image": "https://www.singlestore.com/assets/img/0774150538dbc7e4a1fd881c43e167456c4f0b4d-2400x1260.webp",
+      "figures": [
+        {
+          "source": "https://www.singlestore.com/assets/img/667d9a03a04cb64273fd650df320218da8ae920a-1520x800.webp",
+          "alt": "Why Real-Time Analytics Is the Next Battleground for Revenue Operations Platforms"
+        }
+      ],
+      "cited_sources": [
+        "https://pages.clari.com/rs/866-BBG-005/images/forrester-clari-revops-study-2021.pdf",
+        "https://www.gartner.com/en/newsroom/press-releases/2020-02-12-gartner-says-less-than-50--of-sales-leaders-and-selle"
+      ]
+    },
+    {
+      "slug": "driving-smarter-revenue-with-agentic-ai-5-lessons-from-early-adopters",
+      "title": "Driving Smarter Revenue with Agentic AI: 5 Lessons from Early Adopters",
+      "url": "https://www.singlestore.com/blog/driving-smarter-revenue-with-agentic-ai-5-lessons-from-early-adopters/",
+      "published": "2026-03-25",
+      "read_time": "11 minutes",
+      "series": "salestech-revops",
+      "category": "Engineering",
+      "summary": "Learn 5 critical lessons from early adopters on using Agentic AI for revenue. Discover how a fast, governed data foundation enables autonomous, reliable execution.",
+      "card_image": "https://www.singlestore.com/assets/img/2f766d56a37d8c8ece54e08db37bf7e6d7a81c11-2400x1260.webp",
+      "figures": [
+        {
+          "source": "https://www.singlestore.com/assets/img/4fc6c9e5e5e1c7f987edc71e66ada88383de56c9-1520x800.webp",
+          "alt": "Driving Smarter Revenue with Agentic AI: 5 Lessons from Early Adopters"
+        }
+      ],
+      "cited_sources": [
+        "https://www.gong.io/blog/new-product-announcements-gong-revenue-ai-operating-system#make-better-decisions-faster",
+        "https://www.outreach.io/resources/blog/agentic-ai-sales-revenue-operations",
+        "https://www.salesloft.com/company/newsroom/revenue-ai-data-research"
+      ]
+    },
+    {
+      "slug": "why-data-speed-sets-salestech-companies-apart",
+      "title": "Why Data Speed Sets SalesTech Companies Apart (and What to Do About It)",
+      "url": "https://www.singlestore.com/blog/why-data-speed-sets-salestech-companies-apart/",
+      "published": "2026-01-21",
+      "read_time": "11 minutes",
+      "series": "salestech-revops",
+      "category": "Engineering",
+      "summary": "Why fast, real-time data is now a core product feature in SalesTech\u2014and how speed, freshness, and drilldowns drive better forecasts and revenue decisions.",
+      "card_image": "https://www.singlestore.com/assets/img/66d6a6b0eb578144fcb359ddedfe91114290c9d7-1520x800.webp",
+      "figures": [],
+      "cited_sources": [
+        "https://cdn2.hubspot.net/hub/25649/file-13535879-pdf/docs/mit_study.pdf",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC4492928/",
+        "https://www.patagon.ai/blog-posts/why-data-is-the-lifeblood-of-modern-sales",
+        "https://www.rox.com/articles/real-time-data"
+      ]
+    },
+    {
+      "slug": "mysql-rds-data-integration-into-singlestore",
+      "title": "MySQL RDS Data Integration Into SingleStore",
+      "url": "https://www.singlestore.com/blog/mysql-rds-data-integration-into-singlestore/",
+      "published": "2024-11-04",
+      "read_time": "4 minutes",
+      "series": "hands-on",
+      "category": "Engineering",
+      "summary": "Dive into this step-by-step tutorial to integrate an Amazon RDS MySQL instance to SingleStore.",
+      "card_image": "https://www.singlestore.com/assets/img/9a733f0cfeda407fa781cbe2eff7914e97850c52-2400x1260.webp",
+      "figures": [
+        {
+          "source": "https://www.singlestore.com/assets/img/0d230d8ce65c9929a8c6e6dbe2692527e5c30db5-1472x828.webp",
+          "alt": "MySQL RDS Data Integration Into SingleStore"
+        },
+        {
+          "source": "https://www.singlestore.com/assets/img/be3990fdbef74cecd762ff342668f892392833e4-1280x850.png",
+          "alt": "Figure: MySQL RDS Data Integration Into SingleStore"
+        },
+        {
+          "source": "https://www.singlestore.com/assets/img/3ddd8314624ae22dc1a0d4cd839cc21b332f14d0-1280x692.webp",
+          "alt": "Figure: SingleStore setup"
+        },
+        {
+          "source": "https://www.singlestore.com/assets/img/7c226edaa0a1cb278b0e90d821ea271cecefc7a6-1280x716.png",
+          "alt": "Figure: SingleStore setup"
+        }
+      ],
+      "cited_sources": [
+        "https://aws.amazon.com/cloudformation/",
+        "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.MasterAccounts.html",
+        "https://docs.aws.amazon.com/cdk/v2/guide/getting_started.html#getting_started_cli",
+        "https://docs.aws.amazon.com/cdk/v2/guide/getting_started.html#getting_started_install",
+        "https://github.com/s2-ktran/mysql-rds-singlestore",
+        "https://signin.aws.amazon.com/signup?request_type=register",
+        "https://www.youtube.com/watch?v=i_8cBFeaL48"
+      ]
+    }
+  ],
+  "image_policy": "All images are hotlinked from SingleStore (singlestore.com/assets). Nothing is copied into this repo. Credit: images \u00a9 SingleStore."
+}

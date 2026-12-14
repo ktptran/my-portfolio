@@ -1,3 +1,7 @@
+- feat: content refresh 2026 (new role, Writing/Events/Projects work tabs, FAQ, new headshot)
+- feat: AEO (JSON-LD graph, robots.txt, sitemap, canonical, snippet-friendly robots meta)
+- ci: GitHub Actions checks (lint, typecheck, build, raw-HTML AEO check, Lighthouse)
+- chore: remove unused dependencies (NextUI, framer-motion, animation libs, heroicons, sharp)
 - docs: updating all docs and assets with version 1 deployment
 - refact: secure url
 - refact: added in image/png to type
