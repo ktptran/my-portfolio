@@ -528,7 +528,7 @@ Already decided (2026-12-13): the title is *Manager, Solutions Engineering, Amer
 - [ ] **Metrics**: which 3 or 4 headline numbers to show.
 - [ ] **New resume PDF** link.
 - [ ] **OG/preview image** for link sharing. It also gives AI answers an image of Kevin to show.
-- [ ] **Headshot**: is `kevin-tran.jpeg` still current?
+- [x] **Headshot**: is `kevin-tran.jpeg` still current? Replaced (Kevin, 2026-12-13): use `~/Documents/kevin-updated-photo.jpeg` (400×400 JPEG, 28 KB). Copy it over `public/images/kevin-tran.jpeg` when porting. Ideally use a 600px+ source for sharp retina display at 280px.
 - [ ] Any webinar recordings or talk links to add to Speaking.
 
 ## Known gap in this research
