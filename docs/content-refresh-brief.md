@@ -66,7 +66,7 @@ Update the site's content (and only the small code changes that content needs) s
          - "Teams that scale": "Playbooks, onboarding and an SE certification program."
        - Credentials card: "6 AWS credentials" (non-breaking space), with "Professional, Specialty, Associate and TechU · verified on Credly". TechU is a graduate badge, not a certification.
        - FAQ "What does he write and speak about?" ends "…in published articles, CxO Institute boardrooms in Chicago and Palo Alto, and executive dinners in Seattle and Los Angeles." He hosted the boardrooms; at the dinners he was the featured solution expert.
-       - Footer: "© 2026 Kevin Tran · Last updated December 2026" on the left. On the right, inline links: LinkedIn · GitHub (ktptran) · Author page (singlestore.com/blog/author/kevin-tran/) · Resume.
+       - Footer: "© 2026 Kevin Tran · Last updated December 2026" on the left. On the right, inline links: LinkedIn · GitHub (ktptran) · Resume.
        - Gradient on primary buttons only: hero "Connect on LinkedIn" and CTA "Get in touch". Nav Contact is an outline button (`#C084FC` border). The selected tab is `#2A1F3D` fill with a `#C084FC` border.
        - Tabs follow the WAI-ARIA tabs pattern:
          - Roving `tabindex` (0 on the selected tab, -1 on the others).
@@ -145,6 +145,7 @@ Update the site's content (and only the small code changes that content needs) s
          - Closing CTA: "Let’s talk! Reach out to me about real-time AI, data modernization, or solutions engineering." (more inviting).
          - Projects: removed "Community web platform" because the site (chuathanhthan.org) is no longer available. Four projects remain.
        - **About AI line (Kevin, 2026-12-13):** "I build with AI every day, from prototype ideation to agentic development." It names no tool (Claude Code was removed). This also settles the open "AI tools wording" item.
+       - **Footer and CTA (Kevin, 2026-12-13):** Remove the "Author page" footer link; the footer links are now LinkedIn · GitHub · Resume. The JSON-LD `sameAs` still lists the author page, since it is not visible. Keep the CTA text "Let’s talk! Reach out to me about real-time AI, data modernization, or solutions engineering." on one line on desktop (`white-space:nowrap` at ≥900px, `flex:1 1 auto`); it may wrap on mobile.
        - **Round 8 (Kevin + designer, 2026-12-13). This supersedes every earlier card-order and nav-underline note.**
          - Nav: no current-section underline. Kevin removed it; drop the IntersectionObserver and `aria-current` styling. The pill hover/focus stays.
          - Cards: no "|" separator. Kevin disliked it, and the designer recommended this layout. Order below the image:
