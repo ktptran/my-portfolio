@@ -1,47 +1,59 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
-import { meta } from "./data/data";
+import { site } from "./data/data";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"] });
 
+// One title and one description everywhere: <title>, meta, Open Graph, Twitter, and JSON-LD.
 export const metadata: Metadata = {
-	metadataBase: new URL(meta.URL),
-	title: meta.siteName,
-	description: meta.description,
-	authors: meta.authors,
+	metadataBase: new URL(site.url),
+	title: site.title,
+	description: site.description,
+	authors: [{ name: site.name, url: site.url }],
+	alternates: { canonical: "/" },
 	openGraph: {
-		type: meta.type,
-		title: meta.title,
-		description: meta.description,
-		url: meta.URL,
-		siteName: meta.siteName,
+		type: "profile",
+		url: "/",
+		siteName: site.name,
+		title: site.title,
+		description: site.description,
+		locale: "en_US",
 		images: [
 			{
-				url: meta.og.ogImage,
-				width: meta.og.width,
-				height: meta.og.height,
-				type: meta.og.type,
-				secureUrl: `${meta.URL}${meta.og.ogImage}`,
-				alt: meta.og.alt,
+				url: site.headshot.src,
+				width: site.headshot.width,
+				height: site.headshot.height,
+				alt: site.headshot.alt,
+				type: "image/jpeg",
 			},
 		],
-		locale: meta.og.locale,
 	},
 	twitter: {
-		card: "summary_large_image",
-		title: meta.title,
-		description: meta.description,
-		images: [meta.og.ogImage],
+		card: "summary",
+		title: site.title,
+		description: site.description,
+		images: [site.headshot.src],
 	},
 	robots: {
 		index: true,
-		follow: false,
-		noarchive: true,
-		nosnippet: true,
-		noimageindex: true,
-		nocache: true,
+		follow: true,
+		"max-snippet": -1,
+		"max-image-preview": "large",
+		"max-video-preview": -1,
+		googleBot: {
+			index: true,
+			follow: true,
+			"max-snippet": -1,
+			"max-image-preview": "large",
+			"max-video-preview": -1,
+		},
 	},
+};
+
+export const viewport: Viewport = {
+	themeColor: "#121212",
+	colorScheme: "dark",
 };
 
 export default function RootLayout({
